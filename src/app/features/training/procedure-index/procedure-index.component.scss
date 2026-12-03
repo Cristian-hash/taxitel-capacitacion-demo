@@ -1,0 +1,135 @@
+@use '../../../../styles/mixins' as mixins;
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.proc-index-card {
+  background: var(--tx-bg-surface);
+  border: 1px solid var(--tx-border);
+  border-radius: var(--tx-radius-md);
+  box-shadow: var(--tx-shadow-sm);
+  overflow: hidden;
+}
+
+.proc-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  background: var(--tx-bg-subtle);
+}
+
+.proc-list {
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proc-title {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--tx-text-secondary);
+  font-weight: 700;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-btn {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--tx-radius-sm);
+  border: 1px solid var(--tx-border);
+  background: var(--tx-bg-surface);
+  color: var(--tx-text-primary);
+  font-size: 0.92rem;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      border-color: var(--tx-brand-blue);
+      background: var(--tx-bg-subtle);
+    }
+  }
+
+  &:active:not(:disabled) {
+    background: var(--tx-bg-subtle);
+  }
+
+  &[data-status='active'] {
+    border-color: var(--tx-brand-blue-strong);
+    background: #eff6ff;
+    font-weight: 700;
+  }
+
+  &[data-status='completed'] {
+    border-color: #86efac;
+    background: #f0fdf4;
+  }
+
+  &[data-status='skipped'] {
+    border-color: #fcd34d;
+    background: var(--tx-brand-amber-bg);
+  }
+
+  &:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    background: var(--tx-bg-subtle);
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}
+
+.step-num {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--tx-bg-subtle);
+}
+
+.step-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.step-state-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--tx-text-secondary);
+  white-space: nowrap;
+}

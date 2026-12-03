@@ -1,0 +1,43 @@
+<nav class="proc-index-card" aria-label="Índice de procedimientos">
+  <details class="proc-accordion" [open]="expanded()">
+    <summary class="proc-summary">
+      <span>Ver todos los pasos</span>
+    </summary>
+
+    <div class="proc-list">
+      @for (group of groups(); track group.procedure.id) {
+        <section class="proc-group">
+          <h3 class="proc-title">{{ group.procedure.order }}. {{ group.procedure.title }}</h3>
+          <ol class="step-list">
+            @for (item of group.items; track item.step.id) {
+              <li>
+                <button
+                  type="button"
+                  class="step-btn"
+                  [attr.data-status]="item.status"
+                  [attr.data-step-id]="item.step.id"
+                  [attr.aria-current]="item.status === 'active' ? 'step' : null"
+                  [attr.aria-disabled]="!item.accessible ? 'true' : null"
+                  [disabled]="!item.accessible"
+                  (click)="onSelectStep(item)"
+                >
+                  <span class="step-num">{{ item.displayNumber }}</span>
+                  <span class="step-name">{{ item.step.title }}</span>
+                  <span class="step-state-tag">
+                    @switch (item.status) {
+                      @case ('active') { Actual }
+                      @case ('completed') { ✓ }
+                      @case ('skipped') { Omitido }
+                      @case ('accessible') { Listo }
+                      @default { Bloqueado }
+                    }
+                  </span>
+                </button>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    </div>
+  </details>
+</nav>

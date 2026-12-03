@@ -1,0 +1,120 @@
+@use '../../../styles/mixins' as mixins;
+
+.progress-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--tx-bg-surface);
+  border: 1px solid var(--tx-border);
+  border-radius: var(--tx-radius-md);
+
+  @include mixins.respond-from(tablet) {
+    gap: 8px;
+    padding: 10px 14px;
+  }
+}
+
+.progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.progress-counter {
+  font-size: 0.8rem;
+  color: var(--tx-text-secondary);
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--tx-text-secondary);
+}
+
+.restart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: 1px solid var(--tx-border);
+  background: var(--tx-bg-subtle);
+  color: var(--tx-text-primary);
+  border-radius: var(--tx-radius-sm);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  @include mixins.respond-from(tablet) {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--tx-border);
+    }
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+}
+
+.segments-track {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.segment-item {
+  flex: 1;
+  height: 24px;
+  padding: 8px 0;
+  border: none;
+  border-radius: var(--tx-radius-pill);
+  background-color: var(--tx-bg-subtle);
+  background-clip: content-box;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &[data-state='completed'] {
+    background-color: var(--tx-brand-green);
+  }
+
+  &[data-state='skipped'] {
+    background-color: var(--tx-brand-amber);
+  }
+
+  &[data-state='active'] {
+    background-color: var(--tx-brand-blue);
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,63 @@
+@use '../../../styles/mixins' as mixins;
+
+:host {
+  display: contents;
+}
+
+.tour-overlay-root {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+}
+
+.tour-backdrop-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.spotlight-ring {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  transition: x 0.2s ease, y 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.outside-shield {
+  position: fixed;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.shield-full {
+  inset: 0;
+}
+
+.shield-top {
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.shield-left {
+  left: 0;
+}
+
+.shield-right {
+  right: 0;
+}
+
+.shield-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+@include mixins.reduced-motion {
+  .spotlight-ring {
+    transition: none;
+  }
+}

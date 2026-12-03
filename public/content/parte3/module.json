@@ -1,0 +1,915 @@
+{
+  "id": "parte3",
+  "schemaVersion": 2,
+  "title": "Menú Hamburguesa, Consultas y Recargas",
+  "description": "Aprende a abrir el menú lateral ☰, consultar Perfil, Historial, Llegadas AQP e Informes, cobrar vales con la regla del 2 % y cambiar entre Modo Nocturno y Modo Claro.",
+  "source": {
+    "document": "PARTE_3_ok.pdf",
+    "page": 1,
+    "duplicateSources": [
+      { "document": "PARTE_4_ok.pdf", "page": 1 },
+      { "document": "PARTE_4_ok.pdf", "page": 2 },
+      { "document": "PARTE_4_ok.pdf", "page": 3 },
+      { "document": "PARTE_4_ok.pdf", "page": 4 },
+      { "document": "PARTE_4_ok.pdf", "page": 5 },
+      { "document": "PARTE_4_ok.pdf", "page": 6 },
+      { "document": "Parte_2_ok.pdf", "page": 4 }
+    ],
+    "classification": "DOC",
+    "evidenceNote": "Módulo 3 cubre el contenido propio P3·1–13 (pág. 1 portada p3-pg01-logo y págs. 2–13). Por deduplicación DA-17, P3·14–19 enlazan al Módulo 4 (PARTE_4_ok.pdf P4·1–6, 8 imágenes con duplicateOf) y P3·20 enlaza al Módulo 2 (Parte_2_ok.pdf P2·4, duplicateOf p2-pg04-distancias)."
+  },
+  "procedures": [
+    {
+      "id": "p3-proc-menu",
+      "order": 1,
+      "title": "Menú Hamburguesa",
+      "summary": "Abre el botón hamburguesa ☰ y reconoce las nueve opciones del menú lateral.",
+      "stepIds": ["p3-s01"]
+    },
+    {
+      "id": "p3-proc-consultas",
+      "order": 2,
+      "title": "Consultas del conductor",
+      "summary": "Consulta tu Perfil, filtra el Historial de viajes y revisa Llegadas de vuelos AQP.",
+      "stepIds": ["p3-s02", "p3-s03", "p3-s04"]
+    },
+    {
+      "id": "p3-proc-informes",
+      "order": 3,
+      "title": "Informes",
+      "summary": "Accede a Claves (11 claves y 11 zonas de trabajo) y al manual de Normas de Conducta 2026–2027.",
+      "stepIds": ["p3-s05", "p3-s06", "p3-s07"]
+    },
+    {
+      "id": "p3-proc-recargas",
+      "order": 4,
+      "title": "Pagos y Recargas",
+      "summary": "Cobra vales confirmados, comprende la regla móvil de 7 días / 50 servicios al 2 % y verifica tu saldo.",
+      "stepIds": ["p3-s08", "p3-s09", "p3-s10", "p3-s11"]
+    },
+    {
+      "id": "p3-proc-modo",
+      "order": 5,
+      "title": "Modo Nocturno y Modo Claro",
+      "summary": "Alterna la apariencia entre tema oscuro y tema claro desde el menú lateral.",
+      "stepIds": ["p3-s12"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "p3-s01",
+      "order": 1,
+      "procedureId": "p3-proc-menu",
+      "modality": "PRACTICO",
+      "title": "Abrir el Menú Hamburguesa",
+      "instruction": "Toca ☰, arriba a la izquierda, para abrir el menú lateral.",
+      "tips": [
+        "Ahí ves tu saldo y las 9 opciones: Perfil, Historial, Llegadas, Informes, Recargas, Comentarios, Modo Nocturno, Info y Cerrar sesión."
+      ],
+      "businessRuleIds": ["RN-05", "RN-06", "RN-29", "RN-30", "RN-46"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 2,
+        "classification": "DOC",
+        "evidenceNote": "P3·2 recortada de diapositiva aplanada (p3-pg02-espera y p3-pg02-menu); portada P3·1 usa p3-pg01-logo. Opciones sin pantalla interior registradas como PEN (RV-10)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg02-espera",
+          "src": "/content/parte3/img/p3-pg02-espera.webp",
+          "alt": "Pantalla en espera de solicitudes señalando el botón hamburguesa ☰ arriba a la izquierda",
+          "caption": "1. Toca el botón hamburguesa ☰",
+          "width": 425,
+          "height": 807,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 2,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s01-menu",
+              "kind": "pulse-halo",
+              "rect": { "x": 1, "y": 0, "w": 15, "h": 10 },
+              "label": "Menú ☰",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s01-menu",
+              "rect": { "x": 1, "y": 0, "w": 15, "h": 10 },
+              "ariaLabel": "Tocar botón hamburguesa ☰ para abrir menú lateral",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg02-menu",
+          "src": "/content/parte3/img/p3-pg02-menu.webp",
+          "alt": "Menú lateral desplegado mostrando estado, saldo actual, 8 opciones, CERRAR SESIÓN y Versión 5.1.1",
+          "caption": "2. Opciones del menú lateral",
+          "width": 367,
+          "height": 807,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 2,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el botón ☰ arriba a la izquierda.",
+        "targetHotspotId": "hs-p3-s01-menu",
+        "successMessage": "¡Listo! Ya ves tu estado, SALDO ACTUAL y las 9 secciones del menú.",
+        "errorMessage": "Toca el ícono de tres líneas ☰ en la esquina superior izquierda.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "menu-lateral"
+    },
+    {
+      "id": "p3-s02",
+      "order": 2,
+      "procedureId": "p3-proc-consultas",
+      "modality": "PRACTICO",
+      "title": "Consultar tu Perfil",
+      "instruction": "Toca Perfil para ver los datos de tu unidad, evaluación y calificación.",
+      "tips": [
+        "También ves el vencimiento del seguro (en rojo) y el botón de envíos."
+      ],
+      "businessRuleIds": ["RN-31", "RN-32", "RN-47", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 3,
+        "classification": "DOC",
+        "evidenceNote": "P3·3 recortada de diapositiva aplanada (p3-pg03-menu-perfil y p3-pg03-perfil)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg03-menu-perfil",
+          "src": "/content/parte3/img/p3-pg03-menu-perfil.webp",
+          "alt": "Menú lateral señalando la opción Perfil",
+          "caption": "1. Toca Perfil",
+          "width": 337,
+          "height": 673,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 3,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s02-perfil",
+              "kind": "pulse-halo",
+              "rect": { "x": 2, "y": 32, "w": 83, "h": 8 },
+              "label": "Perfil",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s02-perfil",
+              "rect": { "x": 2, "y": 32, "w": 83, "h": 8 },
+              "ariaLabel": "Tocar opción Perfil en el menú lateral",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg03-perfil",
+          "src": "/content/parte3/img/p3-pg03-perfil.webp",
+          "alt": "Pantalla Perfil con unidad, evaluación, calificación con barras, vencimiento de seguro e interruptor de envíos",
+          "caption": "2. Datos de tu Perfil",
+          "width": 355,
+          "height": 673,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 3,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Perfil en el menú lateral.",
+        "targetHotspotId": "hs-p3-s02-perfil",
+        "successMessage": "¡Muy bien! Aquí revisas tu unidad, calificación, seguro y solicitudes de envíos.",
+        "errorMessage": "Toca la primera opción del menú: Perfil.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "perfil"
+    },
+    {
+      "id": "p3-s03",
+      "order": 3,
+      "procedureId": "p3-proc-consultas",
+      "modality": "PRACTICO",
+      "title": "Consultar tu Historial",
+      "instruction": "Toca Historial para ver tus viajes y elegir fechas en Desde y Hasta.",
+      "tips": [
+        "Activa Sólo Vales (arriba) para ver únicamente viajes con vale."
+      ],
+      "businessRuleIds": ["RN-33", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 4,
+        "classification": "DOC",
+        "evidenceNote": "P3·4 recortada en 3 capturas (p3-pg04-menu-hist, p3-pg04-hist-todos, p3-pg04-hist-vales)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg04-menu-hist",
+          "src": "/content/parte3/img/p3-pg04-menu-hist.webp",
+          "alt": "Menú lateral señalando la opción Historial",
+          "caption": "1. Toca Historial",
+          "width": 266,
+          "height": 672,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 4,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s03-hist",
+              "kind": "pulse-halo",
+              "rect": { "x": 1, "y": 48, "w": 89, "h": 7 },
+              "label": "Historial",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s03-historial",
+              "rect": { "x": 1, "y": 48, "w": 89, "h": 7 },
+              "ariaLabel": "Tocar opción Historial en el menú lateral",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg04-hist-todos",
+          "src": "/content/parte3/img/p3-pg04-hist-todos.webp",
+          "alt": "Pantalla Historial mostrando todos los viajes con fechas Desde y Hasta y el interruptor Sólo Vales apagado",
+          "caption": "2. Todos los viajes (Desde / Hasta)",
+          "width": 278,
+          "height": 672,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 4,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s03-fechas",
+              "kind": "box",
+              "rect": { "x": 4, "y": 29, "w": 92, "h": 9 },
+              "label": "Desde / Hasta",
+              "color": "blue"
+            }
+          ],
+          "hotspots": []
+        },
+        {
+          "imageId": "p3-pg04-hist-vales",
+          "src": "/content/parte3/img/p3-pg04-hist-vales.webp",
+          "alt": "Pantalla Historial con interruptor Sólo Vales encendido filtrando viajes con etiqueta VALE PAGADO",
+          "caption": "3. Filtro Sólo Vales activo",
+          "width": 280,
+          "height": 672,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 4,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s03-vales",
+              "kind": "box",
+              "rect": { "x": 58, "y": 21, "w": 40, "h": 7 },
+              "label": "Sólo Vales",
+              "color": "green"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Historial en el menú lateral.",
+        "targetHotspotId": "hs-p3-s03-historial",
+        "successMessage": "¡Correcto! Ya ves tus viajes, los filtros Desde / Hasta y el filtro Sólo Vales.",
+        "errorMessage": "Toca la segunda opción del menú: Historial.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "historial"
+    },
+    {
+      "id": "p3-s04",
+      "order": 4,
+      "procedureId": "p3-proc-consultas",
+      "modality": "PRACTICO",
+      "title": "Ver Llegadas de vuelos (AQP)",
+      "instruction": "Toca Llegadas para ver los vuelos del aeropuerto de Arequipa (AQP).",
+      "tips": [
+        "Usa las pestañas Salidas o Llegadas y filtra por fecha y hora."
+      ],
+      "businessRuleIds": ["RN-34", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 5,
+        "classification": "DOC",
+        "evidenceNote": "P3·5 recortada de diapositiva aplanada (p3-pg05-menu-llegadas y p3-pg05-llegadas)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg05-menu-llegadas",
+          "src": "/content/parte3/img/p3-pg05-menu-llegadas.webp",
+          "alt": "Menú lateral señalando la opción Llegadas",
+          "caption": "1. Toca Llegadas",
+          "width": 345,
+          "height": 676,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 5,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s04-llegadas",
+              "kind": "pulse-halo",
+              "rect": { "x": 1, "y": 41, "w": 86, "h": 8 },
+              "label": "Llegadas",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s04-llegadas",
+              "rect": { "x": 1, "y": 41, "w": 86, "h": 8 },
+              "ariaLabel": "Tocar opción Llegadas en el menú lateral",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg05-llegadas",
+          "src": "/content/parte3/img/p3-pg05-llegadas.webp",
+          "alt": "Panel de llegadas en vivo del aeropuerto AQP con pestañas Salidas y Llegadas, selectores de fecha y hora y vuelos",
+          "caption": "2. Panel de vuelos AQP",
+          "width": 351,
+          "height": 676,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 5,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Llegadas en el menú lateral.",
+        "targetHotspotId": "hs-p3-s04-llegadas",
+        "successMessage": "¡Excelente! Aquí consultas horarios de Salidas y Llegadas de vuelos en AQP.",
+        "errorMessage": "Toca la tercera opción del menú: Llegadas.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "llegadas"
+    },
+    {
+      "id": "p3-s05",
+      "order": 5,
+      "procedureId": "p3-proc-informes",
+      "modality": "PRACTICO",
+      "title": "Abrir Informes",
+      "instruction": "Toca Informes en el menú para entrar a 1. Claves y 2. Normas de Conducta.",
+      "tips": [],
+      "businessRuleIds": ["RN-35", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 6,
+        "classification": "DOC",
+        "evidenceNote": "P3·6 muestra menú lateral señalando Informes junto a la pantalla ← Informes con opciones 1 y 2."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg06-informes",
+          "src": "/content/parte3/img/p3-pg06-informes.webp",
+          "alt": "Menú lateral señalando Informes y pantalla Informes con las opciones 1 Claves y 2 Normas de Conducta",
+          "caption": "Menú Informes y sus dos opciones",
+          "width": 574,
+          "height": 538,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 6,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s05-informes",
+              "kind": "pulse-halo",
+              "rect": { "x": 0, "y": 50, "w": 41, "h": 8 },
+              "label": "Informes",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s05-informes",
+              "rect": { "x": 0, "y": 50, "w": 41, "h": 8 },
+              "ariaLabel": "Tocar opción Informes en el menú lateral",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Informes en el menú lateral de la izquierda.",
+        "targetHotspotId": "hs-p3-s05-informes",
+        "successMessage": "¡Correcto! Informes agrupa Claves (1) y Normas de Conducta (2).",
+        "errorMessage": "Toca la cuarta opción del menú izquierdo: Informes.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "informes"
+    },
+    {
+      "id": "p3-s06",
+      "order": 6,
+      "procedureId": "p3-proc-informes",
+      "modality": "EXPLICATIVO",
+      "title": "Claves y Zonas de Trabajo",
+      "instruction": "En Claves ves la tabla CLAVES (11 códigos) y las 11 Zonas de Trabajo.",
+      "tips": [
+        "Nota del manual (C1): la tabla muestra 11 claves y el texto cita 9 claves usuales (ej. CIELO 3, A1, A2, OQ, LB)."
+      ],
+      "businessRuleIds": ["RN-36", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 7,
+        "classification": "DOC",
+        "evidenceNote": "Discrepancia C1 (RV-08, DA-28): tabla capturada p3-pg07-claves-tabla contiene 11 filas (1–11) + tabla p3-pg07-claves-zonas (ZONA 1–11), mientras el texto lateral de P3·7 lista 9 claves adicionales/parcialmente distintas (CIELO 3, A1, A2, OQ, LB, PUNTO PARAISO)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg07-claves-tabla",
+          "src": "/content/parte3/img/p3-pg07-claves-tabla.webp",
+          "alt": "Tabla CLAVES numerada del 1 al 11 con clave operativa y descripción",
+          "caption": "1. Tabla CLAVES (1 a 11)",
+          "width": 469,
+          "height": 899,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 7,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        },
+        {
+          "imageId": "p3-pg07-claves-zonas",
+          "src": "/content/parte3/img/p3-pg07-claves-zonas.webp",
+          "alt": "Tabla Zonas de Trabajo numerada de ZONA 1 CERCADO a ZONA 11 CIUDAD BLANCA / ISRAEL",
+          "caption": "2. Tabla Zonas de Trabajo (1 a 11)",
+          "width": 471,
+          "height": 896,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 7,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "claves"
+    },
+    {
+      "id": "p3-s07",
+      "order": 7,
+      "procedureId": "p3-proc-informes",
+      "modality": "EXPLICATIVO",
+      "title": "Normas de Conducta",
+      "instruction": "Aquí consultas el Manual 2026–2027 con el buscador por palabra clave.",
+      "tips": [
+        "Filtros: Objetivo, Leves, Graves, Muy Graves y Consecuencias y Final."
+      ],
+      "businessRuleIds": ["RN-37", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 8,
+        "classification": "DOC",
+        "evidenceNote": "P3·8 muestra portada, buscador y 5 chips de categoría; el detalle interno de los artículos queda en PEN (RV-10)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg08-normas",
+          "src": "/content/parte3/img/p3-pg08-normas.webp",
+          "alt": "Pantalla Normas de Conducta Periodo 2026–2027 con buscador por palabra clave y cinco botones de filtro",
+          "caption": "Manual de Normas de Conducta 2026–2027",
+          "width": 459,
+          "height": 901,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 8,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s07-buscador",
+              "kind": "box",
+              "rect": { "x": 4, "y": 60, "w": 92, "h": 7 },
+              "label": "Buscador",
+              "color": "green"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "normas-conducta"
+    },
+    {
+      "id": "p3-s08",
+      "order": 8,
+      "procedureId": "p3-proc-recargas",
+      "modality": "PRACTICO",
+      "title": "Abrir Pagos y recargas",
+      "instruction": "Toca Recargas en el menú para abrir Pagos y recargas.",
+      "tips": [
+        "Verás 1. + Recargas (para cobrar vales) y 2. Mis movimientos."
+      ],
+      "businessRuleIds": ["RN-38", "RN-46", "RN-48"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 9,
+        "classification": "DOC",
+        "evidenceNote": "P3·9 muestra menú señalando Recargas y pantalla Pagos y recargas. Mis movimientos clasificada como PEN (RV-10)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg09-menu-recargas",
+          "src": "/content/parte3/img/p3-pg09-menu-recargas.webp",
+          "alt": "Menú lateral señalando la opción Recargas",
+          "caption": "1. Toca Recargas",
+          "width": 469,
+          "height": 897,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s08-recargas",
+              "kind": "pulse-halo",
+              "rect": { "x": 1, "y": 55, "w": 84, "h": 6 },
+              "label": "Recargas",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s08-recargas",
+              "rect": { "x": 1, "y": 55, "w": 84, "h": 6 },
+              "ariaLabel": "Tocar opción Recargas en el menú lateral",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg09-pagos-recargas",
+          "src": "/content/parte3/img/p3-pg09-pagos-recargas.webp",
+          "alt": "Pantalla Pagos y recargas mostrando las opciones 1 Recargas y 2 Mis movimientos",
+          "caption": "2. Pantalla Pagos y recargas",
+          "width": 465,
+          "height": 896,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Recargas en el menú lateral.",
+        "targetHotspotId": "hs-p3-s08-recargas",
+        "successMessage": "¡Bien! Desde Pagos y recargas ingresas a 1. + Recargas (Cobrar vales).",
+        "errorMessage": "Toca la quinta opción del menú: Recargas.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "pagos-recargas"
+    },
+    {
+      "id": "p3-s09",
+      "order": 9,
+      "procedureId": "p3-proc-recargas",
+      "modality": "EXPLICATIVO",
+      "title": "Pantalla Cobrar vales",
+      "instruction": "Si no tienes vales confirmados en 15 días sale S/ 0.00; cuando sí tienes, márcalos con casillas.",
+      "tips": [
+        "La suma aparece abajo en Total seleccionado."
+      ],
+      "businessRuleIds": ["RN-39", "RN-43", "RN-44", "RN-48", "RN-49"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 10,
+        "classification": "DOC",
+        "evidenceNote": "P3·10: estado vacío (p3-pg10-cobrar-vacio) y lista compuesta con parche superior (p3-pg10-cobrar-lista)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg10-cobrar-vacio",
+          "src": "/content/parte3/img/p3-pg10-cobrar-vacio.webp",
+          "alt": "Pantalla Cobrar vales vacía sin vales confirmados en los últimos 15 días y 9 servicios en los últimos 7 días",
+          "caption": "1. Sin vales confirmados",
+          "width": 470,
+          "height": 905,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 10,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        },
+        {
+          "imageId": "p3-pg10-cobrar-lista",
+          "src": "/content/parte3/img/p3-pg10-cobrar-lista.webp",
+          "alt": "Pantalla Cobrar vales con lista de vales confirmados, primer vale de S/ 54.00 marcado y Total seleccionado S/ 54.00",
+          "caption": "2. Lista de vales confirmados",
+          "width": 335,
+          "height": 652,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 10,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "cobrar-vales"
+    },
+    {
+      "id": "p3-s10",
+      "order": 10,
+      "procedureId": "p3-proc-recargas",
+      "modality": "PRACTICO",
+      "title": "Regla del 2 % y RECARGAR",
+      "instruction": "El contador mide los últimos 7 días hasta tu hora de consulta; luego toca RECARGAR.",
+      "tips": [
+        "Con más de 50 viajes la comisión es 2 %; con menos de 50 viajes es tarifa normal (4.5 %)."
+      ],
+      "businessRuleIds": ["RN-40", "RN-41", "RN-42"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 11,
+        "duplicateSources": [
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 10
+          }
+        ],
+        "classification": "DOC",
+        "evidenceNote": "P3·11 reutiliza la captura compuesta P3·10#2+P3·10#3 (P3·11#1/#2 marcadas duplicateOf p3-pg10-cobrar-lista). El responsable confirmó el 2026-12-02 la tarifa normal de 4.5 % para menos de 50 viajes. Discrepancia C2 (DA-28, RV-06, RV-07): parche dice 'últimos 0 días' vs texto '7 días'; captura muestra '50 Comision 2%' vs texto '> 50 viajes'."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg10-cobrar-lista",
+          "src": "/content/parte3/img/p3-pg10-cobrar-lista.webp",
+          "alt": "Pantalla Cobrar vales mostrando el contador 50 con Comision 2%, Total seleccionado S/ 54.00 y el botón verde RECARGAR",
+          "caption": "Contador de servicios y botón RECARGAR",
+          "width": 335,
+          "height": 652,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 10,
+            "duplicateSources": [
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 11
+              }
+            ],
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s10-comision",
+              "kind": "box",
+              "rect": { "x": 51, "y": 10, "w": 45, "h": 19 },
+              "label": "50 / Comisión 2 %",
+              "color": "blue"
+            },
+            {
+              "id": "hl-p3-s10-recargar",
+              "kind": "pulse",
+              "rect": { "x": 51, "y": 91, "w": 45, "h": 8 },
+              "label": "RECARGAR",
+              "color": "green"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s10-recargar",
+              "rect": { "x": 51, "y": 91, "w": 45, "h": 8 },
+              "ariaLabel": "Presionar botón verde RECARGAR",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el botón verde RECARGAR, abajo a la derecha.",
+        "targetHotspotId": "hs-p3-s10-recargar",
+        "successMessage": "¡Listo! Al recargar verás la confirmación RECARGA EXITOSA.",
+        "errorMessage": "Toca el botón verde RECARGAR, abajo a la derecha.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "cobrar-vales"
+    },
+    {
+      "id": "p3-s11",
+      "order": 11,
+      "procedureId": "p3-proc-recargas",
+      "modality": "PRACTICO",
+      "title": "Recarga exitosa y saldo",
+      "instruction": "Toca ACEPTAR en el aviso RECARGA EXITOSA.",
+      "tips": [
+        "Luego verifica el monto acreditado en SALDO ACTUAL del menú."
+      ],
+      "businessRuleIds": ["RN-42"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 12,
+        "classification": "DOC",
+        "evidenceNote": "P3·12 (p3-pg12-recarga-exitosa y p3-pg12-menu-saldo); fórmula exacta de acreditación descontando comisión registrada en PEN (RV-06)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg12-recarga-exitosa",
+          "src": "/content/parte3/img/p3-pg12-recarga-exitosa.webp",
+          "alt": "Diálogo modal RECARGA EXITOSA con marca de verificación verde y botón ACEPTAR",
+          "caption": "1. Toca ACEPTAR en RECARGA EXITOSA",
+          "width": 307,
+          "height": 591,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 12,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s11-aceptar",
+              "kind": "pulse",
+              "rect": { "x": 14, "y": 56, "w": 71, "h": 8 },
+              "label": "ACEPTAR",
+              "color": "green"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s11-aceptar",
+              "rect": { "x": 14, "y": 56, "w": 71, "h": 8 },
+              "ariaLabel": "Tocar ACEPTAR en diálogo RECARGA EXITOSA",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg12-menu-saldo",
+          "src": "/content/parte3/img/p3-pg12-menu-saldo.webp",
+          "alt": "Menú lateral resaltando en rojo la franja verde SALDO ACTUAL: S/ 480.75",
+          "caption": "2. SALDO ACTUAL en el menú",
+          "width": 468,
+          "height": 896,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 12,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca ACEPTAR en el diálogo RECARGA EXITOSA.",
+        "targetHotspotId": "hs-p3-s11-aceptar",
+        "successMessage": "¡Recarga confirmada! Verifica el abono en SALDO ACTUAL dentro del menú.",
+        "errorMessage": "Toca el botón verde ACEPTAR dentro de la ventana.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-recarga-exitosa"
+    },
+    {
+      "id": "p3-s12",
+      "order": 12,
+      "procedureId": "p3-proc-modo",
+      "modality": "PRACTICO",
+      "title": "Modo Nocturno y Claro",
+      "instruction": "Toca Desactivar Modo Nocturno para pasar al tema claro.",
+      "tips": [
+        "En modo claro, la misma opción cambia a Activar Modo Nocturno."
+      ],
+      "businessRuleIds": ["RN-45"],
+      "source": {
+        "document": "PARTE_3_ok.pdf",
+        "page": 13,
+        "duplicateSources": [
+          { "document": "PARTE_4_ok.pdf", "page": 1 },
+          { "document": "Parte_2_ok.pdf", "page": 4 }
+        ],
+        "classification": "DOC",
+        "evidenceNote": "P3·13 (p3-pg13-menu-oscuro y p3-pg13-menu-claro). Cierre de módulo con referencia cruzada trazable de P3·14–19 (Módulo 4, PARTE_4_ok.pdf P4·1–6) y P3·20 (Módulo 2, Parte_2_ok.pdf P2·4)."
+      },
+      "captures": [
+        {
+          "imageId": "p3-pg13-menu-oscuro",
+          "src": "/content/parte3/img/p3-pg13-menu-oscuro.webp",
+          "alt": "Menú lateral en modo oscuro señalando la opción Desactivar Modo Nocturno",
+          "caption": "1. Modo oscuro → Desactivar",
+          "width": 467,
+          "height": 899,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 13,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s12-oscuro",
+              "kind": "pulse-halo",
+              "rect": { "x": 2, "y": 66, "w": 77, "h": 8 },
+              "label": "Desactivar Modo Nocturno",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p3-s12-modo-claro",
+              "rect": { "x": 2, "y": 66, "w": 77, "h": 8 },
+              "ariaLabel": "Tocar Desactivar Modo Nocturno en el menú lateral",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p3-pg13-menu-claro",
+          "src": "/content/parte3/img/p3-pg13-menu-claro.webp",
+          "alt": "Menú lateral cambiado a modo claro mostrando fondo blanco y la opción Activar Modo Nocturno",
+          "caption": "2. Modo claro → Activar",
+          "width": 466,
+          "height": 897,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_3_ok.pdf",
+            "page": 13,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p3-s12-claro",
+              "kind": "box",
+              "rect": { "x": 3, "y": 66, "w": 76, "h": 7 },
+              "label": "Activar Modo Nocturno",
+              "color": "green"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Desactivar Modo Nocturno.",
+        "targetHotspotId": "hs-p3-s12-modo-claro",
+        "successMessage": "¡Completaste el Módulo 3! Ahora ves el menú en Modo Claro con 'Activar Modo Nocturno'.",
+        "errorMessage": "Toca la séptima opción del menú: Desactivar Modo Nocturno.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "menu-lateral"
+    }
+  ]
+}

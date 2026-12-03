@@ -1,0 +1,231 @@
+@use '../../../styles/mixins' as mixins;
+
+.tour-tooltip {
+  position: fixed;
+  z-index: 950;
+  width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  background: var(--tx-bg-surface);
+  color: var(--tx-text-primary);
+  border: 1px solid var(--tx-border-strong);
+  border-radius: var(--tx-radius-md);
+  box-shadow: var(--tx-shadow-md);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tour-tooltip.is-docked-bottom {
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  top: auto;
+  width: auto;
+  max-width: none;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+.tooltip-head {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tooltip-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+.step-counter {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tx-text-secondary);
+}
+
+.tooltip-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.tooltip-body {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.42;
+  color: var(--tx-text-primary);
+}
+
+.tooltip-tips {
+  margin: 0;
+  padding: 6px 10px 6px 24px;
+  border-radius: var(--tx-radius-sm);
+  background: #f1f5f9;
+  border-left: 3px solid var(--tx-brand-blue);
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--tx-text-primary);
+  display: grid;
+  gap: 3px;
+}
+
+.tooltip-feedback {
+  padding: 6px 10px;
+  border-radius: var(--tx-radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--tx-bg-subtle);
+  color: var(--tx-text-primary);
+
+  &[data-kind='success'] {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &[data-kind='error'] {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  &[data-kind='info'] {
+    background: var(--tx-brand-amber-bg);
+    color: var(--tx-brand-amber-text);
+  }
+}
+
+.tooltip-source {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--tx-text-secondary);
+}
+
+.tooltip-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--tx-border);
+}
+
+.actions-right {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  flex: 1;
+  border-radius: var(--tx-radius-sm);
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+}
+
+@include mixins.respond-from(tablet) {
+  .tour-tooltip {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .tour-tooltip.is-docked-bottom {
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    width: min(580px, calc(100vw - 32px));
+    transform: translateX(-50%);
+  }
+
+  .tooltip-content {
+    gap: 8px;
+  }
+
+  .tooltip-title {
+    font-size: 1.1rem;
+  }
+
+  .tooltip-body {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .tooltip-tips {
+    font-size: 0.94rem;
+    gap: 4px;
+  }
+
+  .tooltip-feedback {
+    padding: 8px 10px;
+    font-size: 0.94rem;
+  }
+
+  .tooltip-actions {
+    padding-top: 8px;
+  }
+
+  .actions-right {
+    flex: initial;
+    gap: 6px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    flex: initial;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+}
+
+.btn-primary {
+  background: var(--tx-brand-green-strong);
+  color: var(--tx-text-inverse);
+  border: 1px solid var(--tx-brand-green-strong);
+}
+
+.btn-secondary,
+.btn-ghost {
+  border: 1px solid var(--tx-border);
+}
+
+.btn-secondary {
+  background: var(--tx-bg-subtle);
+  color: var(--tx-text-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--tx-text-secondary);
+}

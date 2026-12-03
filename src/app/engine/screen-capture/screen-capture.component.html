@@ -1,0 +1,34 @@
+<figure class="capture-figure">
+  <div
+    class="capture-stage"
+    [class.is-portrait]="isPortrait()"
+    [attr.data-capture-id]="capture().imageId"
+    [style.max-width.px]="maxWidthPx()"
+    [style.aspect-ratio]="aspectRatio()"
+  >
+    <img
+      class="capture-img"
+      [src]="imageSrc()"
+      [alt]="capture().alt"
+      [width]="capture().width"
+      [height]="capture().height"
+      decoding="async"
+      [attr.loading]="lazy() ? 'lazy' : 'eager'"
+    />
+
+    @if (showHighlights() && capture().highlights.length > 0) {
+      <app-highlight-overlay
+        [highlights]="capture().highlights"
+        [annotationsBaked]="capture().annotationsBaked"
+      />
+    }
+
+    @if (interactive() && capture().hotspots.length > 0) {
+      <app-hotspot-layer
+        [hotspots]="capture().hotspots"
+        [activeHotspotId]="activeHotspotId()"
+        (hotspotClicked)="onHotspotClicked($event)"
+      />
+    }
+  </div>
+</figure>

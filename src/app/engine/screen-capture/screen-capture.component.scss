@@ -1,0 +1,33 @@
+@use '../../../styles/mixins' as mixins;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.capture-figure {
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.capture-stage {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--tx-bg-subtle);
+  scroll-margin-top: 52px;
+}
+
+.capture-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}

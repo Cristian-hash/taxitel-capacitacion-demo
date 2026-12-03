@@ -1,0 +1,979 @@
+{
+  "id": "parte1",
+  "schemaVersion": 2,
+  "title": "Uso Básico y Servicio de Calle",
+  "description": "Aprende a abrir la aplicación, cambiar tu estado, hacer un servicio de calle y pedir ayuda.",
+  "source": {
+    "document": "PARTE_1.pdf",
+    "page": 1,
+    "classification": "DOC"
+  },
+  "procedures": [
+    {
+      "id": "p1-proc-ingreso",
+      "order": 1,
+      "title": "Abrir la aplicación",
+      "summary": "Abre la aplicación y conoce la pantalla de inicio.",
+      "stepIds": [
+        "p1-s01",
+        "p1-s02"
+      ]
+    },
+    {
+      "id": "p1-proc-estados",
+      "order": 2,
+      "title": "Cambiar tu estado",
+      "summary": "Abre Cambiar estado y ponte Disponible.",
+      "stepIds": [
+        "p1-s03",
+        "p1-s04"
+      ]
+    },
+    {
+      "id": "p1-proc-lista",
+      "order": 3,
+      "title": "Ver los viajes disponibles",
+      "summary": "Mira los pedidos que llegan cuando estás Disponible.",
+      "stepIds": [
+        "p1-s06"
+      ]
+    },
+    {
+      "id": "p1-proc-calle",
+      "order": 4,
+      "title": "Hacer un servicio de calle",
+      "summary": "Elige Servicio de Calle, inicia, termina y cierra el viaje.",
+      "stepIds": [
+        "p1-s05",
+        "p1-s07",
+        "p1-s08",
+        "p1-s09",
+        "p1-s10"
+      ]
+    },
+    {
+      "id": "p1-proc-chat",
+      "order": 5,
+      "title": "Escribir a la central",
+      "summary": "Abre los mensajes para hablar con la operadora.",
+      "stepIds": [
+        "p1-s11"
+      ]
+    },
+    {
+      "id": "p1-proc-emergencia",
+      "order": 6,
+      "title": "Pedir ayuda por emergencia",
+      "summary": "Usa el botón de emergencia si estás en peligro.",
+      "stepIds": [
+        "p1-s12"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "p1-s01",
+      "order": 1,
+      "procedureId": "p1-proc-ingreso",
+      "modality": "PRACTICO",
+      "title": "Abrir la aplicación",
+      "instruction": "En la pantalla principal, toca el ícono Conductor.",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-01"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 2,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg02-escritorio",
+          "src": "/content/parte1/img/p1-pg02-escritorio.webp",
+          "alt": "Escritorio del teléfono con el ícono Conductor resaltado",
+          "caption": "Acceso inicial al aplicativo Taxitel",
+          "width": 458,
+          "height": 894,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 2,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s01",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 2,
+                "y": 42,
+                "w": 28,
+                "h": 14
+              },
+              "label": "Abrir Conductor",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s01-conductor",
+              "rect": {
+                "x": 2,
+                "y": 42,
+                "w": 28,
+                "h": 14
+              },
+              "ariaLabel": "Tocar el ícono Conductor para abrir el aplicativo",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "En la pantalla principal, toca el ícono Conductor.",
+        "targetHotspotId": "hs-p1-s01-conductor",
+        "successMessage": "¡Correcto! Así ingresas a la interfaz del conductor.",
+        "errorMessage": "Toca el ícono Conductor marcado en rojo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "escritorio"
+    },
+    {
+      "id": "p1-s02",
+      "order": 2,
+      "procedureId": "p1-proc-ingreso",
+      "modality": "EXPLICATIVO",
+      "title": "Pantalla NO DISPONIBLE",
+      "instruction": "Al abrir la aplicación verás la pantalla roja NO DISPONIBLE. Así no te llegan pedidos.",
+      "tips": [
+        "Abajo tienes 3 botones: Mensajes, Cambiar estado y Emergencia."
+      ],
+      "businessRuleIds": [
+        "RN-01",
+        "RN-02",
+        "RN-05"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 3,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg03-no-disponible",
+          "src": "/content/parte1/img/p1-pg03-no-disponible.webp",
+          "alt": "Pantalla roja de estado NO DISPONIBLE con la barra inferior de tres botones",
+          "caption": "Estado NO DISPONIBLE al entrar al aplicativo",
+          "width": 464,
+          "height": 895,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 3,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s02-pantalla",
+              "kind": "box",
+              "rect": {
+                "x": 2,
+                "y": 10,
+                "w": 96,
+                "h": 74
+              },
+              "label": "Pantalla NO DISPONIBLE",
+              "color": "red"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "no-disponible"
+    },
+    {
+      "id": "p1-s03",
+      "order": 3,
+      "procedureId": "p1-proc-estados",
+      "modality": "PRACTICO",
+      "title": "Abrir Cambiar estado",
+      "instruction": "Toca el botón naranja del centro (⇄).",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-03",
+        "RN-05"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 4,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg04-no-disp-btn",
+          "src": "/content/parte1/img/p1-pg04-no-disp-btn.webp",
+          "alt": "Pantalla NO DISPONIBLE señalando el botón naranja central de cambio de estado",
+          "caption": "1. Toca Cambiar estado (⇄)",
+          "width": 468,
+          "height": 896,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 4,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s03",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 35,
+                "y": 86,
+                "w": 30,
+                "h": 13
+              },
+              "label": "Cambiar estado",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s03-btn-estado",
+              "rect": {
+                "x": 35,
+                "y": 86,
+                "w": 30,
+                "h": 13
+              },
+              "ariaLabel": "Tocar el botón naranja central para abrir Cambiar estado",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p1-pg04-dlg-estado",
+          "src": "/content/parte1/img/p1-pg04-dlg-estado.webp",
+          "alt": "Diálogo Cambiar estado mostrando Disponible y Servicio de Calle",
+          "caption": "2. Ventana Cambiar estado",
+          "width": 466,
+          "height": 896,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 4,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el botón naranja del centro (⇄).",
+        "targetHotspotId": "hs-p1-s03-btn-estado",
+        "successMessage": "¡Muy bien! Se despliega el selector con las dos opciones de estado.",
+        "errorMessage": "Toca el botón naranja de abajo, al centro.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-cambiar-estado"
+    },
+    {
+      "id": "p1-s04",
+      "order": 4,
+      "procedureId": "p1-proc-estados",
+      "modality": "PRACTICO",
+      "title": "Ponerte Disponible",
+      "instruction": "Toca Disponible para recibir viajes de la aplicación.",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-03"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 5,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg05-dlg-disponible",
+          "src": "/content/parte1/img/p1-pg05-dlg-disponible.webp",
+          "alt": "Diálogo Cambiar estado con la opción Disponible resaltada en rojo",
+          "caption": "Selecciona Disponible para recibir solicitudes de la app",
+          "width": 323,
+          "height": 627,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 5,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s04",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 9,
+                "y": 35,
+                "w": 80,
+                "h": 18
+              },
+              "label": "Disponible",
+              "color": "green"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s04-disponible",
+              "rect": {
+                "x": 9,
+                "y": 35,
+                "w": 80,
+                "h": 18
+              },
+              "ariaLabel": "Seleccionar la opción Disponible",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Disponible para recibir viajes de la aplicación.",
+        "targetHotspotId": "hs-p1-s04-disponible",
+        "successMessage": "Pasaste a estado Disponible para ver solicitudes de la app.",
+        "errorMessage": "Toca la opción Disponible (ícono verde).",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-cambiar-estado"
+    },
+    {
+      "id": "p1-s06",
+      "order": 5,
+      "procedureId": "p1-proc-lista",
+      "modality": "EXPLICATIVO",
+      "title": "Ver los viajes",
+      "instruction": "Cuando estás Disponible, los pedidos aparecen en una lista.",
+      "tips": [
+        "Cada tarjeta muestra el origen, el destino, la distancia y el precio."
+      ],
+      "businessRuleIds": [
+        "RN-06",
+        "RN-11",
+        "RN-29"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 6,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg06-lista-viajes",
+          "src": "/content/parte1/img/p1-pg06-lista-viajes.webp",
+          "alt": "Lista de tarjetas de viaje disponibles con distancias, estrellas y tarifas",
+          "caption": "Tarjetas de viajes disponibles en tu zona",
+          "width": 447,
+          "height": 855,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 6,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s06-card1",
+              "kind": "badge-only",
+              "rect": {
+                "x": 2,
+                "y": 9,
+                "w": 96,
+                "h": 61
+              },
+              "badgeNumber": 1,
+              "label": "Lista de viajes",
+              "color": "red"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "disponible-lista"
+    },
+    {
+      "id": "p1-s05",
+      "order": 6,
+      "procedureId": "p1-proc-calle",
+      "modality": "PRACTICO",
+      "title": "Elegir Servicio de Calle",
+      "instruction": "Si un pasajero te para en la calle, toca Servicio de Calle.",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-04"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 7,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg07-dlg-calle",
+          "src": "/content/parte1/img/p1-pg07-dlg-calle.webp",
+          "alt": "Diálogo Cambiar estado señalando la opción Servicio de Calle",
+          "caption": "Selecciona Servicio de Calle cuando recojas un pasajero en la vía",
+          "width": 444,
+          "height": 855,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 7,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s05",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 10,
+                "y": 52,
+                "w": 80,
+                "h": 20
+              },
+              "label": "Servicio de Calle",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s05-calle",
+              "rect": {
+                "x": 10,
+                "y": 52,
+                "w": 80,
+                "h": 20
+              },
+              "ariaLabel": "Seleccionar la opción Servicio de Calle",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Si un pasajero te para en la calle, toca Servicio de Calle.",
+        "targetHotspotId": "hs-p1-s05-calle",
+        "successMessage": "¡Listo! Ahora abrirás la pantalla azul de Servicio de Calle.",
+        "errorMessage": "Toca la opción azul Servicio de Calle.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-cambiar-estado"
+    },
+    {
+      "id": "p1-s07",
+      "order": 7,
+      "procedureId": "p1-proc-calle",
+      "modality": "PRACTICO",
+      "title": "Iniciar el viaje de calle",
+      "instruction": "Cuando acuerdes el precio y el pasajero suba, toca Iniciar servicio.",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-04",
+        "RN-22"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 8,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg08-servicio-calle",
+          "src": "/content/parte1/img/p1-pg08-servicio-calle.webp",
+          "alt": "Pantalla azul SERVICIO DE CALLE señalando el botón Iniciar servicio",
+          "caption": "Presiona Iniciar servicio al abordar el pasajero",
+          "width": 445,
+          "height": 856,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 8,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s07",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 17,
+                "y": 50,
+                "w": 69,
+                "h": 11
+              },
+              "label": "Iniciar servicio",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s07-iniciar",
+              "rect": {
+                "x": 17,
+                "y": 50,
+                "w": 69,
+                "h": 11
+              },
+              "ariaLabel": "Presionar botón Iniciar servicio",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Cuando acuerdes el precio y el pasajero suba, toca Iniciar servicio.",
+        "targetHotspotId": "hs-p1-s07-iniciar",
+        "successMessage": "Servicio de calle iniciado correctamente.",
+        "errorMessage": "Toca el botón Iniciar servicio.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "servicio-calle"
+    },
+    {
+      "id": "p1-s08",
+      "order": 8,
+      "procedureId": "p1-proc-calle",
+      "modality": "PRACTICO",
+      "title": "Terminar el viaje",
+      "instruction": "Al llegar al destino, toca el botón rojo FINALIZAR.",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-14",
+        "RN-24"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 9,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg09-calle-en-curso",
+          "src": "/content/parte1/img/p1-pg09-calle-en-curso.webp",
+          "alt": "Pantalla de Servicio de calle en curso señalando el botón rojo FINALIZAR",
+          "caption": "Presiona FINALIZAR cuando llegues al destino",
+          "width": 447,
+          "height": 854,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s08",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 4,
+                "y": 87,
+                "w": 92,
+                "h": 11
+              },
+              "label": "FINALIZAR",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s08-finalizar",
+              "rect": {
+                "x": 4,
+                "y": 87,
+                "w": 92,
+                "h": 11
+              },
+              "ariaLabel": "Presionar botón FINALIZAR",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Al llegar al destino, toca el botón rojo FINALIZAR.",
+        "targetHotspotId": "hs-p1-s08-finalizar",
+        "successMessage": "¡Perfecto! Ahora verás la tarjeta con el precio sugerido.",
+        "errorMessage": "Toca el botón rojo FINALIZAR, abajo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "servicio-calle-en-curso"
+    },
+    {
+      "id": "p1-s09",
+      "order": 9,
+      "procedureId": "p1-proc-calle",
+      "modality": "PRACTICO",
+      "title": "Completar el servicio",
+      "instruction": "Toca el botón rojo COMPLETAR SERVICIO.",
+      "tips": [
+        "Arriba, en verde, ves el precio sugerido."
+      ],
+      "businessRuleIds": [
+        "RN-15",
+        "RN-23",
+        "RN-24"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 10,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg10-precio-sugerido",
+          "src": "/content/parte1/img/p1-pg10-precio-sugerido.webp",
+          "alt": "Tarjeta verde con precio sugerido S/ 6.50 y botón COMPLETAR SERVICIO",
+          "caption": "Paso 1: precio sugerido · Paso 2: COMPLETAR SERVICIO",
+          "width": 444,
+          "height": 858,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 10,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s09-precio",
+              "kind": "badge-only",
+              "rect": {
+                "x": 40,
+                "y": 14,
+                "w": 48,
+                "h": 15
+              },
+              "badgeNumber": 1,
+              "label": "Precio sugerido",
+              "color": "green"
+            },
+            {
+              "id": "hl-p1-s09-completar",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 4,
+                "y": 84,
+                "w": 93,
+                "h": 14
+              },
+              "badgeNumber": 2,
+              "label": "COMPLETAR SERVICIO",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s09-completar",
+              "rect": {
+                "x": 4,
+                "y": 84,
+                "w": 93,
+                "h": 14
+              },
+              "ariaLabel": "Tocar botón COMPLETAR SERVICIO",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el botón rojo COMPLETAR SERVICIO.",
+        "targetHotspotId": "hs-p1-s09-completar",
+        "successMessage": "Se abre la confirmación final antes de cerrar el viaje.",
+        "errorMessage": "Toca el botón rojo COMPLETAR SERVICIO, abajo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "completar-servicio"
+    },
+    {
+      "id": "p1-s10",
+      "order": 10,
+      "procedureId": "p1-proc-calle",
+      "modality": "PRACTICO",
+      "title": "Confirmar el cierre",
+      "instruction": "Toca Sí, finalizar para cerrar el viaje.",
+      "tips": [],
+      "businessRuleIds": [
+        "RN-16",
+        "RN-17"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 13,
+        "classification": "DOC",
+        "evidenceNote": "Reordenado didácticamente tras P1·10 según DA-07"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg13-confirmar-fin",
+          "src": "/content/parte1/img/p1-pg13-confirmar-fin.webp",
+          "alt": "Diálogo ¿Seguro desea finalizar este servicio? señalando la opción Sí, finalizar",
+          "caption": "Confirma con 'Sí, finalizar' para cerrar el servicio",
+          "width": 444,
+          "height": 866,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 13,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s10",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 52,
+                "y": 52,
+                "w": 38,
+                "h": 10
+              },
+              "label": "Sí, finalizar",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s10-si-finalizar",
+              "rect": {
+                "x": 52,
+                "y": 52,
+                "w": 38,
+                "h": 10
+              },
+              "ariaLabel": "Confirmar pulsando Sí, finalizar",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Sí, finalizar para cerrar el viaje.",
+        "targetHotspotId": "hs-p1-s10-si-finalizar",
+        "successMessage": "¡Excelente! Has completado el flujo completo de Servicio de Calle.",
+        "errorMessage": "Toca Sí, finalizar, a la derecha.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-confirmar-finalizar"
+    },
+    {
+      "id": "p1-s11",
+      "order": 11,
+      "procedureId": "p1-proc-chat",
+      "modality": "PRACTICO",
+      "title": "Mensajes con la central",
+      "instruction": "Toca el botón 💬, abajo a la izquierda, para abrir Mensajes.",
+      "tips": [
+        "Ahí ves los avisos de la central y puedes escribir a la operadora."
+      ],
+      "businessRuleIds": [
+        "RN-05",
+        "RN-20",
+        "RN-28"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 11,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg11-no-disp-chat",
+          "src": "/content/parte1/img/p1-pg11-no-disp-chat.webp",
+          "alt": "Barra inferior señalando el botón izquierdo de Mensajes",
+          "caption": "1. Toca Mensajes (💬)",
+          "width": 420,
+          "height": 819,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 11,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s11",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 6,
+                "y": 85,
+                "w": 28,
+                "h": 14
+              },
+              "label": "Mensajes",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s11-chat",
+              "rect": {
+                "x": 6,
+                "y": 85,
+                "w": 28,
+                "h": 14
+              },
+              "ariaLabel": "Tocar botón de mensajes",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p1-pg11-mensajes",
+          "src": "/content/parte1/img/p1-pg11-mensajes.webp",
+          "alt": "Pantalla Mensajes con comunicados de despacho y campo para escribir",
+          "caption": "2. Pantalla de Mensajes",
+          "width": 466,
+          "height": 908,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 11,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s11-escribir",
+              "kind": "box",
+              "rect": {
+                "x": 19,
+                "y": 88,
+                "w": 74,
+                "h": 10
+              },
+              "label": "Escribe y envía",
+              "color": "blue"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el botón 💬, abajo a la izquierda.",
+        "targetHotspotId": "hs-p1-s11-chat",
+        "successMessage": "¡Listo! Así abres Mensajes para leer avisos y escribir a la operadora.",
+        "errorMessage": "Toca el botón 💬, abajo a la izquierda.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "mensajes"
+    },
+    {
+      "id": "p1-s12",
+      "order": 12,
+      "procedureId": "p1-proc-emergencia",
+      "modality": "PRACTICO",
+      "title": "Botón de emergencia",
+      "instruction": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
+      "tips": [
+        "Se abrirá una ventana: toca Enviar solo en emergencia, o Cancelar si fue por error."
+      ],
+      "businessRuleIds": [
+        "RN-05",
+        "RN-18",
+        "RN-19"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 12,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg12-no-disp-alerta",
+          "src": "/content/parte1/img/p1-pg12-no-disp-alerta.webp",
+          "alt": "Barra inferior señalando el botón derecho de alerta de emergencia",
+          "caption": "1. Toca Emergencia (⚠)",
+          "width": 428,
+          "height": 822,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 12,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s12",
+              "kind": "pulse-halo",
+              "rect": {
+                "x": 65,
+                "y": 86,
+                "w": 30,
+                "h": 13
+              },
+              "label": "Alerta de emergencia",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p1-s12-alerta",
+              "rect": {
+                "x": 65,
+                "y": 86,
+                "w": 30,
+                "h": 13
+              },
+              "ariaLabel": "Tocar botón de alerta de emergencia",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p1-pg12-dlg-alerta",
+          "src": "/content/parte1/img/p1-pg12-dlg-alerta.webp",
+          "alt": "Diálogo de confirmación ¿Deseas enviar alerta de emergencia? con Cancelar y Enviar",
+          "caption": "2. Confirmar o Cancelar",
+          "width": 330,
+          "height": 270,
+          "annotationsBaked": false,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 12,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s12-cancelar",
+              "kind": "box",
+              "rect": {
+                "x": 10,
+                "y": 67,
+                "w": 38,
+                "h": 21
+              },
+              "label": "Si fue por error",
+              "color": "blue"
+            },
+            {
+              "id": "hl-p1-s12-enviar",
+              "kind": "box",
+              "rect": {
+                "x": 52,
+                "y": 67,
+                "w": 38,
+                "h": 21
+              },
+              "label": "Solo en peligro",
+              "color": "green"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
+        "targetHotspotId": "hs-p1-s12-alerta",
+        "successMessage": "¡Listo! Terminaste todos los pasos del Módulo 1.",
+        "errorMessage": "Toca el botón ⚠, abajo a la derecha.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-alerta"
+    }
+  ]
+}

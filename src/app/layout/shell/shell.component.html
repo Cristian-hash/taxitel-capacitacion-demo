@@ -1,0 +1,54 @@
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+<div class="app-shell">
+  <header class="shell-header">
+    <div class="shell-header__inner">
+      <a class="brand" routerLink="/" aria-label="Taxitel Capacitación, ir al inicio">
+        <svg class="brand__logo" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+          <path
+            d="M18 2L32 7v10c0 8.5-5.9 14.9-14 17C9.9 31.9 4 25.5 4 17V7l14-5z"
+            fill="#f52d1c"
+          />
+          <path d="M11 11h14v4h-5v12h-4V15h-5v-4z" fill="#ffffff" />
+          <path
+            d="M18 33c5.5-2.5 11-7 12-13-4.5 1-8.8 4.2-12 13z"
+            fill="#19a938"
+          />
+        </svg>
+        <span class="brand__text">
+          <strong>Taxitel</strong>
+          <small>Capacitación Conductores</small>
+        </span>
+      </a>
+
+      <nav class="shell-nav" aria-label="Navegación principal">
+        <a
+          routerLink="/"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Inicio
+        </a>
+        <a routerLink="/modulos" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+          Módulos
+        </a>
+      </nav>
+
+      <div class="shell-progress" aria-label="Progreso global de capacitación">
+        <span class="shell-progress__label">Avance</span>
+        <span class="shell-progress__value">{{ overallProgress() }}%</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell-main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <footer class="shell-footer">
+    <div class="shell-footer__inner">
+      <p>Práctica educativa — sin conexión real ni GPS. Tu avance se guarda en este dispositivo.</p>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,40 @@
+@use '../../../styles/mixins' as mixins;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Mobile First (< 768px): evita mostrar un "teléfono dentro de otro teléfono" */
+.phone-bezel {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid var(--tx-border);
+  box-shadow: var(--tx-shadow-sm);
+
+  @include mixins.respond-from(tablet) {
+    padding: 10px;
+    border-radius: 26px;
+    background: #161b26;
+    border: 2px solid #2b354b;
+    box-shadow: var(--tx-shadow-md);
+  }
+}
+
+.sim-phone-viewport {
+  position: relative;
+  width: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--sim-bg-surface, #ffffff);
+  color: var(--sim-text-primary, #1a1d24);
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  @include mixins.respond-from(tablet) {
+    border-radius: 18px;
+  }
+}

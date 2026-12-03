@@ -1,0 +1,100 @@
+<section class="catalog-header">
+  <div>
+    <h1>Módulos de capacitación</h1>
+    <p>Toca un módulo para empezar o continuar.</p>
+  </div>
+</section>
+
+@if (loadError()) {
+  <div class="catalog-alert" role="alert">
+    No se pudo cargar el catálogo de módulos (<code>/content/modules.json</code>).
+  </div>
+} @else if (!hasModules()) {
+  <p class="catalog-loading" role="status">Cargando módulos de capacitación...</p>
+} @else {
+  <div class="modules-grid">
+    @for (card of moduleCards(); track card.entry.id) {
+      <article class="module-card">
+        <header class="module-card__top">
+          <span class="module-card__order">Módulo {{ card.entry.order }}</span>
+          <div class="module-card__badges">
+            @if (card.entry.status === 'draft') {
+              <span class="status-pill status-pill--draft">Próximamente</span>
+            }
+            <span
+              class="status-pill"
+              [class.status-pill--progress]="card.status === 'in-progress'"
+              [class.status-pill--done]="card.status === 'completed'"
+            >
+              {{ card.statusLabel }}
+            </span>
+          </div>
+        </header>
+
+        <h2>{{ card.entry.title }}</h2>
+        <p class="module-card__summary">{{ card.entry.summary }}</p>
+
+        <p class="module-card__meta-line">
+          {{ card.entry.totalSteps }} pasos · ~{{ card.entry.estimatedMinutes }} min
+        </p>
+
+        <div class="module-card__progress">
+          <div class="module-card__progress-text">
+            <span>Avance</span>
+            <strong>{{ card.completionPercent }}%</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            [attr.aria-valuenow]="card.completionPercent"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="card.entry.title + ': ' + card.completionPercent + ' por ciento'"
+          >
+            <div class="progress-track__fill" [style.width.%]="card.completionPercent"></div>
+          </div>
+        </div>
+
+        <footer class="module-card__actions">
+          @if (card.entry.status === 'published') {
+            <a
+              class="btn-primary"
+              [routerLink]="['/capacitacion', card.entry.id, 'paso', card.resumeStepIndex]"
+            >
+              {{ card.actionLabel }}
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="btn-primary btn-primary--disabled"
+              disabled
+              aria-disabled="true"
+            >
+              Próximamente
+            </button>
+          }
+        </footer>
+      </article>
+    }
+  </div>
+
+  <details class="missions-box">
+    <summary class="missions-summary">
+      <span>Prácticas en el simulador</span>
+      <span class="missions-hint">Ver lista</span>
+    </summary>
+    <p class="missions-lead">
+      Cada módulo incluye una práctica interactiva en el simulador de Taxitel.
+    </p>
+    <ul class="missions-list">
+      @for (card of moduleCards(); track card.entry.relatedTourId) {
+        <li>
+          <span>Módulo {{ card.entry.order }}: {{ card.entry.title }}</span>
+          <a routerLink="/exploracion" [queryParams]="{ mission: card.entry.relatedTourId }">
+            Practicar →
+          </a>
+        </li>
+      }
+    </ul>
+  </details>
+}

@@ -1,0 +1,75 @@
+@if (active()) {
+  <div class="tour-overlay-root" aria-hidden="true">
+    <svg
+      class="tour-backdrop-svg"
+      [attr.width]="effectiveViewport().width"
+      [attr.height]="effectiveViewport().height"
+      [attr.viewBox]="'0 0 ' + effectiveViewport().width + ' ' + effectiveViewport().height"
+    >
+      <defs>
+        <mask [id]="maskId">
+          <rect x="0" y="0" width="100%" height="100%" fill="white" />
+          @if (cutout(); as hole) {
+            <rect
+              [attr.x]="hole.x"
+              [attr.y]="hole.y"
+              [attr.width]="hole.width"
+              [attr.height]="hole.height"
+              rx="8"
+              ry="8"
+              fill="black"
+            />
+          }
+        </mask>
+      </defs>
+      <rect
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+        fill="rgba(15, 23, 42, 0.56)"
+        [attr.mask]="'url(#' + maskId + ')'"
+      />
+      @if (cutout(); as hole) {
+        <rect
+          class="spotlight-ring"
+          [attr.x]="hole.x"
+          [attr.y]="hole.y"
+          [attr.width]="hole.width"
+          [attr.height]="hole.height"
+          rx="8"
+          ry="8"
+        />
+      }
+    </svg>
+
+    @if (allowTargetInteraction() && cutout(); as hole) {
+      <div
+        class="outside-shield shield-top"
+        [style.height.px]="hole.y"
+        (click)="onOutsideShieldClick()"
+      ></div>
+      <div
+        class="outside-shield shield-left"
+        [style.top.px]="hole.y"
+        [style.width.px]="hole.x"
+        [style.height.px]="hole.height"
+        (click)="onOutsideShieldClick()"
+      ></div>
+      <div
+        class="outside-shield shield-right"
+        [style.top.px]="hole.y"
+        [style.left.px]="hole.right"
+        [style.height.px]="hole.height"
+        (click)="onOutsideShieldClick()"
+      ></div>
+      <div
+        class="outside-shield shield-bottom"
+        [style.top.px]="hole.bottom"
+        (click)="onOutsideShieldClick()"
+      ></div>
+    } @else {
+      <div class="outside-shield shield-full" (click)="onOutsideShieldClick()"></div>
+    }
+  </div>
+}

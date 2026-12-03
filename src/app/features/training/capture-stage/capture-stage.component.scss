@@ -1,0 +1,162 @@
+@use '../../../../styles/mixins' as mixins;
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 58px;
+
+  @include mixins.respond-from(tablet) {
+    scroll-margin-top: 74px;
+  }
+}
+
+.captures-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+
+  &.is-modal-pair {
+    position: relative;
+  }
+}
+
+.captures-grid[data-count='2'],
+.captures-grid[data-count='3'] {
+  @include mixins.respond-from(tablet) {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+.capture-slot {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &.is-mobile-hidden {
+    display: none;
+
+    @include mixins.respond-from(tablet) {
+      display: flex;
+    }
+  }
+
+  &.is-modal-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    background: rgba(15, 23, 42, 0.56);
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px;
+    animation: tx-capture-reveal 0.2s ease-out;
+
+    .modal-dialog-wrap {
+      position: sticky;
+      top: 64px;
+      width: min(94%, 340px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panoramic-frame {
+      width: 100%;
+      padding: 4px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+    }
+
+    @include mixins.respond-from(tablet) {
+      position: static;
+      inset: auto;
+      z-index: auto;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      animation: none;
+
+      .modal-dialog-wrap {
+        position: static;
+        top: auto;
+        width: 100%;
+      }
+
+      .panoramic-frame {
+        width: 100%;
+        padding: 10px;
+        border-radius: var(--tx-radius-md);
+        box-shadow: var(--tx-shadow-sm);
+      }
+    }
+  }
+}
+
+.result-back-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 7;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--tx-radius-pill);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  .is-modal-overlay & {
+    position: static;
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+
+  @include mixins.respond-from(tablet) {
+    display: none;
+  }
+}
+
+@keyframes tx-capture-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@include mixins.reduced-motion {
+  .capture-slot.is-modal-overlay {
+    animation: none;
+  }
+}
+
+.panoramic-frame {
+  width: 100%;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--tx-bg-surface);
+  border: 1px solid var(--tx-border);
+  box-shadow: var(--tx-shadow-sm);
+
+  @include mixins.respond-from(tablet) {
+    padding: 10px;
+    border-radius: var(--tx-radius-md);
+  }
+}

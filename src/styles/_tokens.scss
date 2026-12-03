@@ -1,0 +1,57 @@
+:root {
+  /* Marca Taxitel y acentos con contraste accesible >= 4.5:1 */
+  --tx-brand-red: #f52d1c;
+  --tx-brand-red-strong: #c41c0d;
+  --tx-brand-green: #19a938;
+  --tx-brand-green-strong: #107727;
+  --tx-brand-blue: #2395f3;
+  --tx-brand-blue-strong: #0c69ba;
+  --tx-brand-amber: #f5a623;
+  --tx-brand-amber-bg: #fef5e3;
+  --tx-brand-amber-text: #7a4b00;
+
+  /* Superficies y texto del shell web */
+  --tx-bg-page: #f5f7fa;
+  --tx-bg-surface: #ffffff;
+  --tx-bg-subtle: #eef2f6;
+  --tx-text-primary: #1a1d24;
+  --tx-text-secondary: #334155;
+  --tx-text-inverse: #ffffff;
+  --tx-border: #d5dce6;
+  --tx-border-strong: #94a3b8;
+
+  /* Tipografía, espaciado y radios */
+  --tx-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --tx-radius-sm: 6px;
+  --tx-radius-md: 12px;
+  --tx-radius-lg: 18px;
+  --tx-radius-pill: 999px;
+  --tx-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --tx-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --tx-max-width: 1200px;
+}
+
+/* Tokens del Simulador H-E2 (§8.4: Modo Claro y Modo Nocturno) */
+.sim-phone-viewport[data-sim-theme='light'] {
+  --sim-bg-surface: #ffffff;
+  --sim-bg-elevated: #f5f7fa;
+  --sim-text-primary: #1a1d24;
+  --sim-text-secondary: #5e6675;
+  --sim-header-bg: #19a938;
+  --sim-state-red: #f52d1c;
+  --sim-state-green: #19a938;
+  --sim-state-blue: #2395f3;
+  --sim-state-amber: #f5a623;
+}
+
+.sim-phone-viewport[data-sim-theme='dark'] {
+  --sim-bg-surface: #1c2230;
+  --sim-bg-elevated: #262e40;
+  --sim-text-primary: #f3f5f8;
+  --sim-text-secondary: #a0aab8;
+  --sim-header-bg: #1e2536;
+  --sim-state-red: #f52d1c;
+  --sim-state-green: #19a938;
+  --sim-state-blue: #2d7be5;
+  --sim-state-amber: #f5a623;
+}

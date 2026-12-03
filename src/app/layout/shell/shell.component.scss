@@ -1,0 +1,211 @@
+@use '../../../styles/mixins';
+
+.skip-link {
+  @include mixins.sr-only;
+
+  &:focus {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.65rem 1rem;
+    clip: auto;
+    background: var(--tx-brand-blue-strong);
+    color: var(--tx-text-inverse);
+    border-radius: var(--tx-radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--tx-bg-surface);
+  border-bottom: 1px solid var(--tx-border);
+  box-shadow: var(--tx-shadow-sm);
+}
+
+.shell-header__inner {
+  max-width: var(--tx-max-width);
+  margin: 0 auto;
+  padding: 0.3rem calc(0.5rem + env(safe-area-inset-right, 0px)) 0.3rem
+    calc(0.5rem + env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+
+  @include mixins.respond-from(tablet) {
+    padding: 0.65rem 1.5rem;
+    gap: 0.75rem;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  color: var(--tx-text-primary);
+  text-decoration: none;
+
+  @include mixins.respond-from(tablet) {
+    min-height: 44px;
+    gap: 0.5rem;
+  }
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+
+  strong {
+    font-size: 0.95rem;
+
+    @include mixins.respond-from(tablet) {
+      font-size: 1.05rem;
+    }
+  }
+
+  small {
+    display: none;
+    font-size: 0.75rem;
+    color: var(--tx-text-secondary);
+
+    @include mixins.respond-from(tablet) {
+      display: block;
+    }
+  }
+}
+
+.shell-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  @include mixins.respond-from(tablet) {
+    gap: 0.4rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--tx-radius-pill);
+    background: var(--tx-bg-subtle);
+    color: var(--tx-text-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+    text-align: center;
+    white-space: nowrap;
+    touch-action: manipulation;
+
+    @include mixins.respond-from(tablet) {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.94rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--tx-border);
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &.is-active {
+      background: var(--tx-brand-green-strong);
+      color: var(--tx-text-inverse);
+    }
+  }
+}
+
+.shell-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--tx-radius-pill);
+  background: var(--tx-bg-subtle);
+  border: 1px solid var(--tx-border);
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  @include mixins.respond-from(tablet) {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  &__label {
+    display: none;
+    color: var(--tx-text-secondary);
+
+    @include mixins.respond-from(tablet) {
+      display: inline;
+    }
+  }
+
+  &__value {
+    color: var(--tx-brand-green-strong);
+  }
+}
+
+.shell-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--tx-max-width);
+  margin: 0 auto;
+  padding: 0.25rem calc(0.5rem + env(safe-area-inset-right, 0px)) 1rem
+    calc(0.5rem + env(safe-area-inset-left, 0px));
+
+  @include mixins.respond-from(tablet) {
+    padding: 1.5rem 1.5rem 2.5rem;
+  }
+}
+
+.shell-footer {
+  background: var(--tx-bg-surface);
+  border-top: 1px solid var(--tx-border);
+  color: var(--tx-text-secondary);
+  font-size: 0.92rem;
+}
+
+.shell-footer__inner {
+  max-width: var(--tx-max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  p {
+    margin: 0;
+  }
+
+  @include mixins.respond-from(tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.9rem 1.5rem;
+  }
+}

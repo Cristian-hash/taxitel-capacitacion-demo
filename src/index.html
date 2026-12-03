@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Taxitel — Capacitación de Conductores</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var redirect = params.get('p');
+      if (!redirect || redirect.charAt(0) !== '/' || redirect.slice(0, 2) === '//') {
+        return;
+      }
+      var baseEl = document.querySelector('base');
+      var baseHref = (baseEl && baseEl.getAttribute('href')) || '/';
+      var cleanBase = baseHref === '/' ? '' : baseHref.replace(/\/+$/, '');
+      window.history.replaceState(null, '', cleanBase + redirect + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

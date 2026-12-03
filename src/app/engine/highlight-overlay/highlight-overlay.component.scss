@@ -1,0 +1,90 @@
+@use '../../../styles/mixins' as mixins;
+
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.highlight-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hl-item {
+  --hl-stroke: var(--tx-brand-red);
+  --hl-glow: rgba(245, 45, 28, 0.35);
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 6px;
+  pointer-events: none;
+
+  &.hl-color--green {
+    --hl-stroke: var(--tx-brand-red);
+    --hl-glow: rgba(245, 45, 28, 0.25);
+  }
+  &.hl-color--amber {
+    --hl-stroke: var(--tx-brand-amber);
+    --hl-glow: rgba(245, 166, 35, 0.4);
+  }
+  &.hl-color--blue {
+    --hl-stroke: var(--tx-brand-blue);
+    --hl-glow: rgba(35, 149, 243, 0.38);
+  }
+
+  &[data-kind='box'],
+  &[data-kind='arrow'] {
+    border: 3px solid var(--hl-stroke);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
+  }
+
+  &[data-kind='pulse'],
+  &[data-kind='pulse-halo'] {
+    border: 2px dashed var(--hl-stroke);
+    box-shadow: 0 0 0 4px var(--hl-glow);
+    animation: tx-pulse 1.6s ease-in-out infinite;
+  }
+
+  &[data-kind='badge-only'],
+  &[data-kind='label'] {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.hl-badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hl-stroke);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+@keyframes tx-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--hl-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 7px var(--hl-glow);
+  }
+}
+
+@include mixins.reduced-motion {
+  .hl-item[data-kind='pulse'],
+  .hl-item[data-kind='pulse-halo'] {
+    animation: none;
+  }
+}

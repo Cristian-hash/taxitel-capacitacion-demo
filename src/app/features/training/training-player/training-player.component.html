@@ -1,0 +1,86 @@
+<section class="player-shell" [class.is-tour-running]="tourEngine.status() === 'running'">
+  @if (loading()) {
+    <div class="state-card" role="status">Cargando...</div>
+  } @else if (loadError(); as err) {
+    <div class="state-card state-card--error" role="alert">
+      <h2>Módulo no disponible</h2>
+      <p>{{ err }}</p>
+      <a class="back-link" routerLink="/modulos">← Volver a módulos</a>
+    </div>
+  } @else if (loadedModule(); as mod) {
+    <header class="player-header">
+      <h1 class="module-title">{{ mod.title }}</h1>
+    </header>
+
+    @if (da09Notice(); as notice) {
+      <div class="notice-banner" role="status" aria-live="polite">
+        {{ notice }}
+      </div>
+    }
+
+    @if (isTourCompleted()) {
+      <div class="completion-banner" role="status">
+        <div>
+          <strong>¡Módulo terminado!</strong> Ya puedes repasar cualquier paso.
+        </div>
+        <div class="completion-actions">
+          <button type="button" class="control-btn control-btn--primary" (click)="onReviewStep(0)">
+            Repasar desde el paso 1
+          </button>
+          <a class="back-link" routerLink="/modulos">Volver a módulos</a>
+        </div>
+      </div>
+    } @else if (isTourPaused()) {
+      <div class="paused-banner" role="status">
+        <span>Guía en pausa. Puedes mirar la imagen con calma.</span>
+        <button type="button" class="control-btn control-btn--primary" (click)="onTogglePause()">
+          Reanudar guía
+        </button>
+      </div>
+    }
+
+    <main class="player-stage">
+      @if (activeStep(); as step) {
+        @if (tourEngine.status() !== 'running') {
+          <div class="step-meta-card">
+            <h2 class="step-heading">{{ step.order }}. {{ step.title }}</h2>
+            <p class="step-instruction">{{ step.instruction }}</p>
+          </div>
+        }
+
+        <app-capture-stage
+          [captures]="step.captures"
+          [interactive]="isInteractiveCapture()"
+          [activeHotspotId]="currentStepHotspotId()"
+          (hotspotSelected)="onHotspotSelected($event)"
+        />
+      }
+    </main>
+
+    @if (tourEngine.status() === 'running' && tourEngine.currentStep(); as tourStep) {
+      <app-tour-overlay
+        [active]="!isMobileViewport()"
+        [targetRect]="resolvedTarget()?.found ? resolvedTarget()!.rectPx : null"
+        [allowTargetInteraction]="tourStep.modality !== 'EXPLICATIVO'"
+        (outsideClick)="tourEngine.notifyOutsideClick()"
+      />
+
+      <app-tour-tooltip
+        [step]="tourStep"
+        [stepIndex]="tourEngine.currentStepIndex()"
+        [totalSteps]="tourEngine.totalSteps()"
+        [targetRect]="resolvedTarget()?.found ? resolvedTarget()!.rectPx : null"
+        [canGoPrev]="tourEngine.canGoPrev()"
+        [canGoNext]="tourEngine.canGoNext()"
+        [canSkip]="false"
+        [feedback]="tourEngine.lastFeedback()"
+        [showSource]="false"
+        [dockBottom]="true"
+        (prevClicked)="tourEngine.prev()"
+        (nextClicked)="onNextStep()"
+        (skipClicked)="tourEngine.skipStep()"
+        (closeClicked)="onTogglePause()"
+      />
+    }
+  }
+</section>

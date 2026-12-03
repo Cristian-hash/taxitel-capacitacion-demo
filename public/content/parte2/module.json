@@ -1,0 +1,727 @@
+{
+  "id": "parte2",
+  "schemaVersion": 2,
+  "title": "Realizar un Viaje por Aplicativo",
+  "description": "Aprende a recibir un pedido, dar tu precio, recoger al pasajero y terminar el viaje.",
+  "source": {
+    "document": "Parte_2_ok.pdf",
+    "page": 1,
+    "classification": "DOC"
+  },
+  "procedures": [
+    {
+      "id": "p2-proc-disponible",
+      "order": 1,
+      "title": "Recibir pedidos",
+      "summary": "Ponte Disponible y mira los pedidos que llegan.",
+      "stepIds": ["p2-s01", "p2-s02"]
+    },
+    {
+      "id": "p2-proc-distancias",
+      "order": 2,
+      "title": "Entender las dos distancias",
+      "summary": "Aprende a leer cuánto falta hasta el pasajero y hasta el destino.",
+      "stepIds": ["p2-s03"]
+    },
+    {
+      "id": "p2-proc-cotizar",
+      "order": 3,
+      "title": "Dar tu precio",
+      "summary": "Ajusta el precio, envíalo y espera la respuesta.",
+      "stepIds": ["p2-s04", "p2-s05"]
+    },
+    {
+      "id": "p2-proc-origen",
+      "order": 4,
+      "title": "Llegar donde el pasajero",
+      "summary": "Avisa que llegaste y revisa la información del viaje.",
+      "stepIds": ["p2-s06", "p2-s09"]
+    },
+    {
+      "id": "p2-proc-ejecucion",
+      "order": 5,
+      "title": "Hacer, terminar y extras del viaje",
+      "summary": "Inicia y termina el viaje, y conoce los botones extra A50 y Chat Base.",
+      "stepIds": ["p2-s10", "p2-s11", "p2-s07", "p2-s08"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "p2-s01",
+      "order": 1,
+      "procedureId": "p2-proc-disponible",
+      "modality": "PRACTICO",
+      "title": "Ponerte Disponible",
+      "instruction": "Toca Disponible para recibir pedidos.",
+      "tips": [],
+      "businessRuleIds": ["RN-03"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 2,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg02-dlg-disponible",
+          "src": "/content/parte2/img/p2-pg02-dlg-disponible.webp",
+          "alt": "Diálogo Cambiar estado señalando la opción Disponible",
+          "caption": "Paso previo: ubicarse en Disponible",
+          "width": 434,
+          "height": 878,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 2,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s01",
+              "kind": "pulse-halo",
+              "rect": { "x": 13, "y": 39, "w": 67, "h": 16 },
+              "label": "Disponible",
+              "color": "green"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s01-disponible",
+              "rect": { "x": 13, "y": 39, "w": 67, "h": 16 },
+              "ariaLabel": "Tocar opción Disponible",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca Disponible para recibir pedidos.",
+        "targetHotspotId": "hs-p2-s01-disponible",
+        "successMessage": "¡Listo! Ya estás conectado en Disponible para recibir ofertas.",
+        "errorMessage": "Toca la opción Disponible (ícono verde).",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-cambiar-estado"
+    },
+    {
+      "id": "p2-s02",
+      "order": 2,
+      "procedureId": "p2-proc-disponible",
+      "modality": "EXPLICATIVO",
+      "title": "Ver los pedidos",
+      "instruction": "Los pedidos de los pasajeros aparecen aquí, uno debajo de otro.",
+      "tips": [
+        "Cada tarjeta muestra el origen, el destino, la distancia y el precio."
+      ],
+      "businessRuleIds": ["RN-06", "RN-11"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 3,
+        "duplicateSources": [
+          {
+            "document": "PARTE_1.pdf",
+            "page": 6
+          }
+        ],
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg06-lista-viajes",
+          "src": "/content/parte1/img/p1-pg06-lista-viajes.webp",
+          "alt": "Lista de solicitudes de viaje visibles en estado Disponible",
+          "caption": "Paso 1 del manual: visualización de servicios entrantes",
+          "width": 447,
+          "height": 855,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 6,
+            "duplicateSources": [
+              {
+                "document": "Parte_2_ok.pdf",
+                "page": 3
+              }
+            ],
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s02",
+              "kind": "badge-only",
+              "rect": { "x": 2, "y": 9, "w": 96, "h": 61 },
+              "badgeNumber": 1,
+              "label": "Lista de pedidos",
+              "color": "red"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "disponible-lista"
+    },
+    {
+      "id": "p2-s03",
+      "order": 3,
+      "procedureId": "p2-proc-distancias",
+      "modality": "EXPLICATIVO",
+      "title": "Importante: las dos distancias",
+      "instruction": "Cada pedido tiene dos distancias. La de arriba es hasta el pasajero. La de abajo es el viaje hasta el destino.",
+      "tips": [
+        "Ejemplo: 75 m hasta el pasajero y 7.3 km hasta el aeropuerto."
+      ],
+      "businessRuleIds": ["RN-10", "RN-11"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 4,
+        "duplicateSources": [
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 20
+          }
+        ],
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg04-distancias",
+          "src": "/content/parte2/img/p2-pg04-distancias.webp",
+          "alt": "Lámina explicativa PUNTO IMPORTANTE detallando distancia al cliente y distancia al destino",
+          "caption": "Regla de las dos distancias en cada oferta",
+          "width": 1451,
+          "height": 746,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 4,
+            "duplicateSources": [
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 20
+              }
+            ],
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s03-d1",
+              "kind": "badge-only",
+              "rect": { "x": 36, "y": 35, "w": 7, "h": 5 },
+              "badgeNumber": 1,
+              "color": "red"
+            },
+            {
+              "id": "hl-p2-s03-d2",
+              "kind": "badge-only",
+              "rect": { "x": 36, "y": 53, "w": 7, "h": 5 },
+              "badgeNumber": 2,
+              "color": "blue"
+            }
+          ],
+          "hotspots": []
+        }
+      ]
+    },
+    {
+      "id": "p2-s04",
+      "order": 4,
+      "procedureId": "p2-proc-cotizar",
+      "modality": "PRACTICO",
+      "title": "Dar tu precio",
+      "instruction": "Ajusta el precio con − y +, y toca ACEPTAR.",
+      "tips": [],
+      "businessRuleIds": ["RN-06", "RN-07", "RN-10"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 5,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg05-datos-servicio",
+          "src": "/content/parte2/img/p2-pg05-datos-servicio.webp",
+          "alt": "Pantalla Datos del servicio con mapa, botones − y +, tarifa S/ 21.50 y botón ACEPTAR",
+          "caption": "Negociar y Aceptar",
+          "width": 277,
+          "height": 536,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 5,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s04-cotizar",
+              "kind": "box",
+              "rect": { "x": 6, "y": 80, "w": 88, "h": 8 },
+              "label": "Negociar − / +",
+              "color": "amber"
+            },
+            {
+              "id": "hl-p2-s04-aceptar",
+              "kind": "pulse",
+              "rect": { "x": 0, "y": 91, "w": 100, "h": 9 },
+              "color": "green"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s04-aceptar",
+              "rect": { "x": 0, "y": 91, "w": 100, "h": 9 },
+              "ariaLabel": "Tocar ACEPTAR para enviar cotización",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Ajusta el precio con − y +, y toca ACEPTAR.",
+        "targetHotspotId": "hs-p2-s04-aceptar",
+        "successMessage": "¡Correcto! Tu propuesta fue enviada al pasajero.",
+        "errorMessage": "Toca el botón verde ACEPTAR, abajo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "datos-servicio"
+    },
+    {
+      "id": "p2-s05",
+      "order": 5,
+      "procedureId": "p2-proc-cotizar",
+      "modality": "EXPLICATIVO",
+      "title": "Esperar la respuesta",
+      "instruction": "Espera a que el pasajero acepte tu precio.",
+      "tips": [
+        "Si ya no quieres el viaje, toca Cancelar, arriba a la derecha."
+      ],
+      "businessRuleIds": ["RN-08", "RN-09"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 6,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg06-esperando-cliente",
+          "src": "/content/parte2/img/p2-pg06-esperando-cliente.webp",
+          "alt": "Mapa con mensaje Esperando respuesta del cliente y botón Cancelar",
+          "caption": "Pantalla de espera mientras el pasajero elige oferta",
+          "width": 438,
+          "height": 834,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 6,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s05-estado",
+              "kind": "box",
+              "rect": { "x": 4, "y": 73, "w": 92, "h": 22 },
+              "label": "Estado de cotización",
+              "color": "green"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "esperando-cliente"
+    },
+    {
+      "id": "p2-s06",
+      "order": 6,
+      "procedureId": "p2-proc-origen",
+      "modality": "PRACTICO",
+      "title": "Avisar que llegaste",
+      "instruction": "Cuando llegues donde el pasajero, toca EN SITIO.",
+      "tips": [
+        "Para llegar, usa Waze o Google Maps (arriba a la derecha)."
+      ],
+      "businessRuleIds": ["RN-12", "RN-24", "RN-25", "RN-26", "RN-27"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 7,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg07-en-sitio",
+          "src": "/content/parte2/img/p2-pg07-en-sitio.webp",
+          "alt": "Pantalla Origen con accesos Waze/Maps, datos de servicio y botón azul EN SITIO",
+          "caption": "Pulsa EN SITIO al llegar al punto de recojo",
+          "width": 281,
+          "height": 539,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 7,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s06",
+              "kind": "pulse",
+              "rect": { "x": 3, "y": 88, "w": 94, "h": 10 },
+              "label": "EN SITIO",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s06-en-sitio",
+              "rect": { "x": 3, "y": 88, "w": 94, "h": 10 },
+              "ariaLabel": "Presionar botón EN SITIO",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Cuando llegues donde el pasajero, toca EN SITIO.",
+        "targetHotspotId": "hs-p2-s06-en-sitio",
+        "successMessage": "¡Correcto! El pasajero sabe que llegaste al punto.",
+        "errorMessage": "Toca el botón azul EN SITIO, abajo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "viaje-origen"
+    },
+    {
+      "id": "p2-s09",
+      "order": 7,
+      "procedureId": "p2-proc-origen",
+      "modality": "PRACTICO",
+      "title": "Botón Información",
+      "instruction": "Para ver los datos del viaje, toca Información.",
+      "tips": [
+        "Ahí también puedes cancelar el viaje."
+      ],
+      "businessRuleIds": ["RN-21", "RN-27"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 10,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg10-origen-info",
+          "src": "/content/parte2/img/p2-pg10-origen-info.webp",
+          "alt": "Barra intermedia señalando Información",
+          "caption": "1. Toca Información",
+          "width": 253,
+          "height": 488,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 10,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s09",
+              "kind": "pulse-halo",
+              "rect": { "x": 64, "y": 60, "w": 35, "h": 11 },
+              "label": "Información",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s09-info",
+              "rect": { "x": 64, "y": 60, "w": 35, "h": 11 },
+              "ariaLabel": "Tocar botón Información del viaje",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p2-pg10-info-viaje",
+          "src": "/content/parte2/img/p2-pg10-info-viaje.webp",
+          "alt": "Pantalla Información del viaje mostrando opción Cancelar viaje",
+          "caption": "2. Datos y Cancelar viaje",
+          "width": 253,
+          "height": 486,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 10,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s09-cancelar",
+              "kind": "box",
+              "rect": { "x": 36, "y": 57, "w": 55, "h": 9 },
+              "label": "Cancelar viaje",
+              "color": "red"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Para ver los datos del viaje, toca Información.",
+        "targetHotspotId": "hs-p2-s09-info",
+        "successMessage": "¡Excelente! Aquí ves el detalle completo y la opción Cancelar viaje.",
+        "errorMessage": "Toca el botón Información, a la derecha.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "info-viaje"
+    },
+    {
+      "id": "p2-s10",
+      "order": 8,
+      "procedureId": "p2-proc-ejecucion",
+      "modality": "PRACTICO",
+      "title": "Iniciar el viaje",
+      "instruction": "Cuando el pasajero suba al auto, toca INICIAR SERVICIO.",
+      "tips": [],
+      "businessRuleIds": ["RN-13"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 11,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg11-iniciar-servicio",
+          "src": "/content/parte2/img/p2-pg11-iniciar-servicio.webp",
+          "alt": "Pantalla Origen con el botón verde INICIAR SERVICIO",
+          "caption": "Presiona INICIAR SERVICIO cuando aborde el diamante",
+          "width": 284,
+          "height": 540,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 11,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s10",
+              "kind": "pulse",
+              "rect": { "x": 4, "y": 88, "w": 92, "h": 10 },
+              "label": "INICIAR SERVICIO",
+              "color": "green"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s10-iniciar",
+              "rect": { "x": 4, "y": 88, "w": 92, "h": 10 },
+              "ariaLabel": "Presionar botón verde INICIAR SERVICIO",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Cuando el pasajero suba al auto, toca INICIAR SERVICIO.",
+        "targetHotspotId": "hs-p2-s10-iniciar",
+        "successMessage": "¡Viaje iniciado! Ahora el encabezado cambia hacia el Destino.",
+        "errorMessage": "Toca el botón verde INICIAR SERVICIO, abajo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "viaje-origen"
+    },
+    {
+      "id": "p2-s11",
+      "order": 9,
+      "procedureId": "p2-proc-ejecucion",
+      "modality": "PRACTICO",
+      "title": "Terminar el viaje",
+      "instruction": "Al llegar al destino, toca el botón rojo FINALIZAR.",
+      "tips": [],
+      "businessRuleIds": ["RN-14", "RN-17"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 12,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg12-finalizar",
+          "src": "/content/parte2/img/p2-pg12-finalizar.webp",
+          "alt": "Pantalla Destino con el botón rojo FINALIZAR",
+          "caption": "Presiona FINALIZAR al completar el trayecto",
+          "width": 280,
+          "height": 540,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 12,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s11",
+              "kind": "pulse",
+              "rect": { "x": 4, "y": 88, "w": 92, "h": 10 },
+              "label": "FINALIZAR",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s11-finalizar",
+              "rect": { "x": 4, "y": 88, "w": 92, "h": 10 },
+              "ariaLabel": "Presionar botón rojo FINALIZAR",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Al llegar al destino, toca el botón rojo FINALIZAR.",
+        "targetHotspotId": "hs-p2-s11-finalizar",
+        "successMessage": "¡Excelente! Completaste el Módulo 2 de Viaje por Aplicativo.",
+        "errorMessage": "Toca el botón rojo FINALIZAR, abajo.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "viaje-destino"
+    },
+    {
+      "id": "p2-s07",
+      "order": 10,
+      "procedureId": "p2-proc-ejecucion",
+      "modality": "PRACTICO",
+      "title": "Extra: Botón A50 (emergencia)",
+      "instruction": "Si estás en peligro durante el viaje, toca A50.",
+      "tips": [],
+      "businessRuleIds": ["RN-18", "RN-19"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 8,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg08-origen-a50",
+          "src": "/content/parte2/img/p2-pg08-origen-a50.webp",
+          "alt": "Barra intermedia del viaje señalando el botón A50",
+          "caption": "1. Toca A50",
+          "width": 253,
+          "height": 488,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 8,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s07",
+              "kind": "pulse-halo",
+              "rect": { "x": 8, "y": 61, "w": 24, "h": 10 },
+              "label": "A50",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s07-a50",
+              "rect": { "x": 8, "y": 61, "w": 24, "h": 10 },
+              "ariaLabel": "Tocar botón A50 de emergencia",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p2-pg08-origen-dlg-alerta",
+          "src": "/content/parte2/img/p2-pg08-origen-dlg-alerta.webp",
+          "alt": "Modal de alerta de emergencia abierto sobre el viaje en curso",
+          "caption": "2. Confirmar alerta",
+          "width": 255,
+          "height": 488,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 8,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Si estás en peligro durante el viaje, toca A50.",
+        "targetHotspotId": "hs-p2-s07-a50",
+        "successMessage": "¡Bien! A50 abre el diálogo de alerta de emergencia durante el servicio.",
+        "errorMessage": "Toca el botón A50, a la izquierda.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-alerta"
+    },
+    {
+      "id": "p2-s08",
+      "order": 11,
+      "procedureId": "p2-proc-ejecucion",
+      "modality": "PRACTICO",
+      "title": "Extra: Botón Chat Base",
+      "instruction": "Para escribir a la operadora durante el viaje, toca Chat Base.",
+      "tips": [],
+      "businessRuleIds": ["RN-20", "RN-28"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 9,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg09-origen-chat",
+          "src": "/content/parte2/img/p2-pg09-origen-chat.webp",
+          "alt": "Barra intermedia señalando Chat Base",
+          "caption": "1. Toca Chat Base",
+          "width": 254,
+          "height": 486,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s08",
+              "kind": "pulse-halo",
+              "rect": { "x": 33, "y": 61, "w": 34, "h": 10 },
+              "label": "Chat Base",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s08-chat",
+              "rect": { "x": 33, "y": 61, "w": 34, "h": 10 },
+              "ariaLabel": "Tocar botón Chat Base",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p2-pg09-mensajes",
+          "src": "/content/parte2/img/p2-pg09-mensajes.webp",
+          "alt": "Bandeja Mensajes abierta desde el viaje activo",
+          "caption": "2. Pantalla de Mensajes",
+          "width": 198,
+          "height": 386,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Para escribir a la operadora durante el viaje, toca Chat Base.",
+        "targetHotspotId": "hs-p2-s08-chat",
+        "successMessage": "¡Correcto! Chat Base conecta directo con los mensajes de la operadora.",
+        "errorMessage": "Toca el botón Chat Base, al centro.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "mensajes"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+@use './styles/tokens';
+@use './styles/mixins';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tx-font-sans);
+  line-height: 1.5;
+  color: var(--tx-text-primary);
+  background-color: var(--tx-bg-page);
+}
+
+a,
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  @include mixins.focus-ring;
+}

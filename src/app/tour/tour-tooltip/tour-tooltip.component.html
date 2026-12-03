@@ -1,0 +1,76 @@
+<section
+  #dialogEl
+  class="tour-tooltip"
+  [class.is-sheet]="isDockedBottom()"
+  [class.is-docked-bottom]="isDockedBottom()"
+  role="dialog"
+  aria-modal="false"
+  [attr.aria-labelledby]="'tour-step-title-' + step().id"
+  [attr.data-placement]="isDockedBottom() ? 'bottom-sheet' : position().placement"
+  [style.left.px]="isDockedBottom() ? null : position().left"
+  [style.top.px]="isDockedBottom() ? null : position().top"
+  [style.max-width.px]="isDockedBottom() || isMobileViewport() ? null : tooltipSize().width"
+  [style.max-height.px]="maxHeightPx()"
+  tabindex="-1"
+>
+  <header class="tooltip-head">
+    <h3 class="tooltip-title" [id]="'tour-step-title-' + step().id">{{ step().title }}</h3>
+    <span class="step-counter">Paso {{ stepIndex() + 1 }} de {{ totalSteps() }}</span>
+  </header>
+
+  <div #contentEl class="tooltip-content">
+    <p class="tooltip-body">{{ step().body }}</p>
+
+    @if (step().tips.length > 0) {
+      <ul class="tooltip-tips">
+        @for (tip of step().tips; track $index) {
+          <li>{{ tip }}</li>
+        }
+      </ul>
+    }
+
+    @if (feedback(); as fb) {
+      <div
+        class="tooltip-feedback"
+        [attr.data-kind]="fb.kind"
+        role="status"
+        aria-live="assertive"
+      >
+        {{ fb.message }}
+      </div>
+    }
+
+    @if (showSource()) {
+      <p class="tooltip-source">
+        Fuente: {{ step().source.document }}, pág. {{ step().source.page }}
+      </p>
+    }
+  </div>
+
+  <footer class="tooltip-actions">
+    <button
+      type="button"
+      class="btn-secondary"
+      [disabled]="!canGoPrev()"
+      (click)="prevClicked.emit()"
+    >
+      Anterior
+    </button>
+
+    <div class="actions-right">
+      @if (canSkip()) {
+        <button type="button" class="btn-ghost" (click)="skipClicked.emit()">
+          Omitir
+        </button>
+      }
+      <button
+        type="button"
+        class="btn-primary"
+        [disabled]="!canGoNext()"
+        (click)="nextClicked.emit()"
+      >
+        {{ isLastStep() ? 'Finalizar' : 'Siguiente' }}
+      </button>
+    </div>
+  </footer>
+</section>

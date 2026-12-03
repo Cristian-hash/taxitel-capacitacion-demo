@@ -1,0 +1,8 @@
+# Cabeceras HTTP complementarias para Cloudflare Workers Static Assets.
+# Nota de seguridad (DA-03): X-Robots-Tag solo previene indexación en buscadores;
+# no sustituye la autenticación obligatoria en Cloudflare Access / Zero Trust.
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY

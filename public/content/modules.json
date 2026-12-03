@@ -1,0 +1,74 @@
+[
+  {
+    "id": "parte1",
+    "order": 1,
+    "title": "Uso Básico y Servicio de Calle",
+    "summary": "Ingreso al aplicativo, cambio de estado (No Disponible, Disponible, Servicio de Calle), flujo de viaje en calle, chat y alerta de emergencia.",
+    "icon": "street-service",
+    "sourceDocument": "PARTE_1.pdf",
+    "pageRange": [
+      1,
+      13
+    ],
+    "totalProcedures": 6,
+    "totalSteps": 12,
+    "estimatedMinutes": 8,
+    "contentUrl": "/content/parte1/module.json",
+    "relatedTourId": "sim-mission-calle",
+    "status": "published"
+  },
+  {
+    "id": "parte2",
+    "order": 2,
+    "title": "Realizar un Viaje por Aplicativo",
+    "summary": "Recepción de ofertas en Disponible, regla de las dos distancias, cotización con menos/más, espera del cliente, EN SITIO, inicio y cierre.",
+    "icon": "app-trip",
+    "sourceDocument": "Parte_2_ok.pdf",
+    "pageRange": [
+      1,
+      12
+    ],
+    "totalProcedures": 5,
+    "totalSteps": 11,
+    "estimatedMinutes": 10,
+    "contentUrl": "/content/parte2/module.json",
+    "relatedTourId": "sim-mission-app",
+    "status": "published"
+  },
+  {
+    "id": "parte3",
+    "order": 3,
+    "title": "Menú Hamburguesa, Consultas y Recargas",
+    "summary": "Navegación por Perfil, Historial, Llegadas AQP, Claves, Normas de Conducta, cobro de vales con regla de 50 viajes / 2 % y cambio a Modo Nocturno.",
+    "icon": "menu-recharges",
+    "sourceDocument": "PARTE_3_ok.pdf",
+    "pageRange": [
+      1,
+      13
+    ],
+    "totalProcedures": 5,
+    "totalSteps": 12,
+    "estimatedMinutes": 10,
+    "contentUrl": "/content/parte3/module.json",
+    "relatedTourId": "sim-mission-menu",
+    "status": "published"
+  },
+  {
+    "id": "parte4",
+    "order": 4,
+    "title": "Realizar Vales Corporativos",
+    "summary": "Aceptación o rechazo de oferta amarilla corporativa, ejecución del servicio, llenado de Vales digitales Taxitel, calificación de 5 estrellas y cierre.",
+    "icon": "corporate-voucher",
+    "sourceDocument": "PARTE_4_ok.pdf",
+    "pageRange": [
+      1,
+      6
+    ],
+    "totalProcedures": 3,
+    "totalSteps": 6,
+    "estimatedMinutes": 6,
+    "contentUrl": "/content/parte4/module.json",
+    "relatedTourId": "sim-mission-vales",
+    "status": "published"
+  }
+]

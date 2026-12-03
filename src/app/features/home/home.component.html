@@ -1,0 +1,72 @@
+<section class="hero" aria-labelledby="home-title">
+  <div class="hero__content">
+    <h1 id="home-title">Aprende a usar la app Taxitel paso a paso</h1>
+    <p class="hero__lead">Elige un tema y practica a tu ritmo desde tu celular.</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/modulos">{{ primaryActionLabel() }}</a>
+    </div>
+  </div>
+
+  <aside class="progress-panel" aria-label="Resumen de avance">
+    @if (loadError()) {
+      <p class="progress-panel__error" role="status">
+        No se pudo cargar la lista de temas.
+      </p>
+    } @else {
+      <div class="progress-panel__top">
+        <span class="progress-panel__label">Tu avance</span>
+        <strong class="progress-panel__percent">{{ overallPercent() }}% completado</strong>
+      </div>
+
+      <div
+        class="progress-bar"
+        role="progressbar"
+        [attr.aria-valuenow]="overallPercent()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-label]="'Progreso general ' + overallPercent() + ' por ciento'"
+      >
+        <div class="progress-bar__fill" [style.width.%]="overallPercent()"></div>
+      </div>
+
+      <p class="progress-panel__summary">
+        {{ modules().length }} módulos · {{ totalSteps() }} pasos
+      </p>
+    }
+  </aside>
+</section>
+
+@if (publishedModules().length > 0) {
+  <section class="quick-start" aria-labelledby="quick-start-title">
+    <h2 id="quick-start-title">Empieza directo</h2>
+    <div class="quick-list">
+      @for (mod of publishedModules(); track mod.id) {
+        <a
+          class="quick-card"
+          [routerLink]="['/capacitacion', mod.id, 'paso', resumeStep(mod)]"
+        >
+          <div class="quick-card__info">
+            <span class="quick-card__kicker">Módulo {{ mod.order }}</span>
+            <strong class="quick-card__title">{{ mod.title }}</strong>
+            <span class="quick-card__meta">
+              {{ mod.totalSteps }} pasos · {{ modulePercent(mod) }}%
+            </span>
+          </div>
+          <span
+            class="quick-card__status"
+            [class.is-done]="modulePercent(mod) === 100"
+            [class.is-progress]="modulePercent(mod) > 0 && modulePercent(mod) < 100"
+          >
+            {{ moduleStatusBadge(mod) }}
+          </span>
+          <span class="quick-card__arrow" aria-hidden="true">→</span>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<div class="sim-footer-cta">
+  <a class="sim-shortcut" routerLink="/exploracion">Practicar en el simulador →</a>
+</div>

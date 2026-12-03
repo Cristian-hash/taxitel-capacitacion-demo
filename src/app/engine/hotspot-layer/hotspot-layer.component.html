@@ -1,0 +1,17 @@
+<div class="hotspot-layer">
+  @for (hotspot of renderedHotspots(); track hotspot.id) {
+    <button
+      type="button"
+      class="hotspot-btn"
+      [class.is-active]="activeHotspotId() === hotspot.id"
+      [attr.data-hotspot-id]="hotspot.id"
+      [attr.aria-label]="hotspot.ariaLabel"
+      [disabled]="disabled()"
+      [style.left]="hotspot.styles.left"
+      [style.top]="hotspot.styles.top"
+      [style.width]="hotspot.styles.width"
+      [style.height]="hotspot.styles.height"
+      (click)="onSelect(hotspot.id, $event)"
+    ></button>
+  }
+</div>

@@ -1,0 +1,43 @@
+<div class="progress-shell">
+  <div class="progress-top">
+    <div class="progress-title">
+      @if (title()) {
+        <strong>{{ title() }}</strong>
+      }
+      <span class="progress-counter">
+        Paso {{ totalSteps() > 0 ? currentStepIndex() + 1 : 0 }} de {{ totalSteps() }}
+      </span>
+    </div>
+
+    <div class="progress-meta">
+      <span class="meta-stat">{{ completedCount() }} completados</span>
+      @if (skippedCount() > 0) {
+        <span class="meta-stat">{{ skippedCount() }} omitidos</span>
+      }
+      <button type="button" class="restart-btn" (click)="restartClicked.emit()">
+        Reiniciar
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="segments-track"
+    role="progressbar"
+    aria-label="Progreso del recorrido"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="totalSteps()"
+    [attr.aria-valuenow]="resolvedCount()"
+    [attr.aria-valuetext]="percent() + '% completado'"
+  >
+    @for (seg of segments(); track seg.index) {
+      <button
+        type="button"
+        class="segment-item"
+        [attr.data-state]="seg.state"
+        [disabled]="isSegmentDisabled(seg.index)"
+        [attr.aria-label]="'Ir al paso ' + (seg.index + 1)"
+        (click)="onSelectSegment(seg.index)"
+      ></button>
+    }
+  </div>
+</div>
