@@ -870,7 +870,7 @@
       "title": "Botón de emergencia",
       "instruction": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
       "tips": [
-        "Se abrirá una ventana: toca Enviar solo en emergencia, o Cancelar si fue por error."
+        "Se abrirá una ventana: toca Enviar solo en emergencia,choque o servicio sospechoso."
       ],
       "businessRuleIds": [
         "RN-05",

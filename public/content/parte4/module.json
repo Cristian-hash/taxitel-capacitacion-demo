@@ -7,12 +7,30 @@
     "document": "PARTE_4_ok.pdf",
     "page": 1,
     "duplicateSources": [
-      { "document": "PARTE_3_ok.pdf", "page": 14 },
-      { "document": "PARTE_3_ok.pdf", "page": 15 },
-      { "document": "PARTE_3_ok.pdf", "page": 16 },
-      { "document": "PARTE_3_ok.pdf", "page": 17 },
-      { "document": "PARTE_3_ok.pdf", "page": 18 },
-      { "document": "PARTE_3_ok.pdf", "page": 19 }
+      {
+        "document": "PARTE_3_ok.pdf",
+        "page": 14
+      },
+      {
+        "document": "PARTE_3_ok.pdf",
+        "page": 15
+      },
+      {
+        "document": "PARTE_3_ok.pdf",
+        "page": 16
+      },
+      {
+        "document": "PARTE_3_ok.pdf",
+        "page": 17
+      },
+      {
+        "document": "PARTE_3_ok.pdf",
+        "page": 18
+      },
+      {
+        "document": "PARTE_3_ok.pdf",
+        "page": 19
+      }
     ],
     "classification": "DOC",
     "evidenceNote": "PARTE_4_ok.pdf (P4·1 portada solo texto sin objetos de imagen, P4·2–6 contenido visual) es la fuente primaria del Módulo 4; PARTE_3_ok.pdf páginas 14–19 son fuentes secundarias duplicadas (DA-17). En content-source/manifest.json las 8 imágenes de P3·15–19 apuntan mediante duplicateOf a p4-pg02..p4-pg06 sin duplicar archivos WebP."
@@ -23,21 +41,30 @@
       "order": 1,
       "title": "Recibir y aceptar un Vale Corporativo",
       "summary": "Reconoce el panel amarillo de vale corporativo y distingue entre aceptarlo o rechazarlo.",
-      "stepIds": ["p4-s01"]
+      "stepIds": [
+        "p4-s01"
+      ]
     },
     {
       "id": "p4-proc-ejecucion",
       "order": 2,
       "title": "Ejecutar el viaje corporativo",
       "summary": "Usa EN SITIO, INICIAR SERVICIO y FINALIZAR conservando el distintivo VALE CORPORATIVO.",
-      "stepIds": ["p4-s02", "p4-s03", "p4-s04"]
+      "stepIds": [
+        "p4-s02",
+        "p4-s03",
+        "p4-s04"
+      ]
     },
     {
       "id": "p4-proc-vale-digital",
       "order": 3,
       "title": "Completar el Vale Digital",
       "summary": "Llena Empresa, pasajeros, destinos y Nota adicional en Vales digitales Taxitel, califica y completa el servicio.",
-      "stepIds": ["p4-s05", "p4-s06"]
+      "stepIds": [
+        "p4-s05",
+        "p4-s06"
+      ]
     }
   ],
   "steps": [
@@ -51,12 +78,18 @@
       "tips": [
         "Si tocas Rechazar, se anula y pasas a NO DISPONIBLE."
       ],
-      "businessRuleIds": ["RN-50", "RN-51"],
+      "businessRuleIds": [
+        "RN-50",
+        "RN-51"
+      ],
       "source": {
         "document": "PARTE_4_ok.pdf",
         "page": 2,
         "duplicateSources": [
-          { "document": "PARTE_3_ok.pdf", "page": 15 }
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 15
+          }
         ],
         "classification": "DOC",
         "evidenceNote": "P4·2 ≡ P3·15 (p3-pg15-oferta-vale tiene duplicateOf: p4-pg02-oferta-vale en manifest.json)."
@@ -74,7 +107,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 2,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 15 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 15
+              }
             ],
             "classification": "DOC"
           },
@@ -82,14 +118,24 @@
             {
               "id": "hl-p4-s01-rechazar",
               "kind": "box",
-              "rect": { "x": 70, "y": 2, "w": 28, "h": 7 },
+              "rect": {
+                "x": 70,
+                "y": 2,
+                "w": 28,
+                "h": 7
+              },
               "label": "Rechazar → NO DISPONIBLE",
               "color": "red"
             },
             {
               "id": "hl-p4-s01-panel",
               "kind": "pulse",
-              "rect": { "x": 0, "y": 80, "w": 100, "h": 20 },
+              "rect": {
+                "x": 0,
+                "y": 80,
+                "w": 100,
+                "h": 20
+              },
               "label": "Aceptar vale",
               "color": "amber"
             }
@@ -97,7 +143,12 @@
           "hotspots": [
             {
               "id": "hs-p4-s01-aceptar-vale",
-              "rect": { "x": 0, "y": 80, "w": 100, "h": 20 },
+              "rect": {
+                "x": 0,
+                "y": 80,
+                "w": 100,
+                "h": 20
+              },
               "ariaLabel": "Tocar panel amarillo para aceptar el Vale Corporativo",
               "correct": true
             }
@@ -123,12 +174,22 @@
       "tips": [
         "Arriba ves el origen y al centro A50, Chat Base e Información."
       ],
-      "businessRuleIds": ["RN-12", "RN-24", "RN-26", "RN-27", "RN-50", "RN-52"],
+      "businessRuleIds": [
+        "RN-12",
+        "RN-24",
+        "RN-26",
+        "RN-27",
+        "RN-50",
+        "RN-52"
+      ],
       "source": {
         "document": "PARTE_4_ok.pdf",
         "page": 2,
         "duplicateSources": [
-          { "document": "PARTE_3_ok.pdf", "page": 15 }
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 15
+          }
         ],
         "classification": "DOC",
         "evidenceNote": "P4·2 ≡ P3·15 (p3-pg15-vale-en-sitio tiene duplicateOf: p4-pg02-vale-en-sitio en manifest.json)."
@@ -146,7 +207,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 2,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 15 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 15
+              }
             ],
             "classification": "DOC"
           },
@@ -154,14 +218,24 @@
             {
               "id": "hl-p4-s02-badge",
               "kind": "box",
-              "rect": { "x": 4, "y": 80, "w": 62, "h": 6 },
+              "rect": {
+                "x": 4,
+                "y": 80,
+                "w": 62,
+                "h": 6
+              },
               "label": "VALE CORPORATIVO",
               "color": "amber"
             },
             {
               "id": "hl-p4-s02-en-sitio",
               "kind": "pulse",
-              "rect": { "x": 4, "y": 88, "w": 92, "h": 9 },
+              "rect": {
+                "x": 4,
+                "y": 88,
+                "w": 92,
+                "h": 9
+              },
               "label": "EN SITIO",
               "color": "blue"
             }
@@ -169,7 +243,12 @@
           "hotspots": [
             {
               "id": "hs-p4-s02-en-sitio",
-              "rect": { "x": 4, "y": 88, "w": 92, "h": 9 },
+              "rect": {
+                "x": 4,
+                "y": 88,
+                "w": 92,
+                "h": 9
+              },
               "ariaLabel": "Tocar botón azul EN SITIO",
               "correct": true
             }
@@ -193,12 +272,18 @@
       "title": "Iniciar el servicio",
       "instruction": "Cuando el pasajero suba al auto, toca INICIAR SERVICIO.",
       "tips": [],
-      "businessRuleIds": ["RN-13", "RN-52"],
+      "businessRuleIds": [
+        "RN-13",
+        "RN-52"
+      ],
       "source": {
         "document": "PARTE_4_ok.pdf",
         "page": 3,
         "duplicateSources": [
-          { "document": "PARTE_3_ok.pdf", "page": 16 }
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 16
+          }
         ],
         "classification": "DOC",
         "evidenceNote": "P4·3 ≡ P3·16 (p3-pg16-vale-iniciar tiene duplicateOf: p4-pg03-vale-iniciar en manifest.json)."
@@ -216,7 +301,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 3,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 16 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 16
+              }
             ],
             "classification": "DOC"
           },
@@ -224,7 +312,12 @@
             {
               "id": "hl-p4-s03-iniciar",
               "kind": "pulse",
-              "rect": { "x": 4, "y": 88, "w": 92, "h": 10 },
+              "rect": {
+                "x": 4,
+                "y": 88,
+                "w": 92,
+                "h": 10
+              },
               "label": "INICIAR SERVICIO",
               "color": "green"
             }
@@ -232,7 +325,12 @@
           "hotspots": [
             {
               "id": "hs-p4-s03-iniciar",
-              "rect": { "x": 4, "y": 88, "w": 92, "h": 10 },
+              "rect": {
+                "x": 4,
+                "y": 88,
+                "w": 92,
+                "h": 10
+              },
               "ariaLabel": "Tocar botón verde INICIAR SERVICIO",
               "correct": true
             }
@@ -258,14 +356,28 @@
       "tips": [
         "Luego verás la alerta de empresa faltante: toca Completar Vale antes de COMPLETAR SERVICIO."
       ],
-      "businessRuleIds": ["RN-14", "RN-52", "RN-53", "RN-54"],
+      "businessRuleIds": [
+        "RN-14",
+        "RN-52",
+        "RN-53",
+        "RN-54"
+      ],
       "source": {
         "document": "PARTE_4_ok.pdf",
         "page": 3,
         "duplicateSources": [
-          { "document": "PARTE_4_ok.pdf", "page": 4 },
-          { "document": "PARTE_3_ok.pdf", "page": 16 },
-          { "document": "PARTE_3_ok.pdf", "page": 17 }
+          {
+            "document": "PARTE_4_ok.pdf",
+            "page": 4
+          },
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 16
+          },
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 17
+          }
         ],
         "classification": "DOC",
         "evidenceNote": "P4·3 (p4-pg03-vale-finalizar ≡ P3·16) y P4·4 (p4-pg04-completar-vale ≡ P3·17); validaciones exactas de bloqueo antes de completar registradas en RV-11."
@@ -283,7 +395,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 3,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 16 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 16
+              }
             ],
             "classification": "DOC"
           },
@@ -291,7 +406,12 @@
             {
               "id": "hl-p4-s04-finalizar",
               "kind": "pulse",
-              "rect": { "x": 4, "y": 88, "w": 92, "h": 9 },
+              "rect": {
+                "x": 4,
+                "y": 88,
+                "w": 92,
+                "h": 9
+              },
               "label": "FINALIZAR",
               "color": "red"
             }
@@ -299,7 +419,12 @@
           "hotspots": [
             {
               "id": "hs-p4-s04-finalizar",
-              "rect": { "x": 4, "y": 88, "w": 92, "h": 9 },
+              "rect": {
+                "x": 4,
+                "y": 88,
+                "w": 92,
+                "h": 9
+              },
               "ariaLabel": "Tocar botón rojo FINALIZAR",
               "correct": true
             }
@@ -317,7 +442,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 4,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 17 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 17
+              }
             ],
             "classification": "DOC"
           },
@@ -340,16 +468,24 @@
       "procedureId": "p4-proc-vale-digital",
       "modality": "EXPLICATIVO",
       "title": "Llenar el vale digital",
-      "instruction": "Elige Empresa, agrega pasajeros y destinos con + (borra con ✕) y toca Guardar preliminar.",
+      "instruction": "Agrega pasajeros y destinos con (+) (borra con x) y toca Guardar preliminar.",
       "tips": [
-        "En Nota adicional pon espera (1 sol cada 3 min), carga, mensajería o peaje/playa/aeropuerto. Sin opiniones ni precios."
+        "En Nota adicional pon tu tiempo de espera, si fue carga, mensajería o peaje/playa/aeropuerto. Datos puntuales,evitar opiniones."
       ],
-      "businessRuleIds": ["RN-55", "RN-56", "RN-57", "RN-58"],
+      "businessRuleIds": [
+        "RN-55",
+        "RN-56",
+        "RN-57",
+        "RN-58"
+      ],
       "source": {
         "document": "PARTE_4_ok.pdf",
         "page": 5,
         "duplicateSources": [
-          { "document": "PARTE_3_ok.pdf", "page": 18 }
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 18
+          }
         ],
         "classification": "DOC",
         "evidenceNote": "P4·5 ≡ P3·18 (p3-pg18-form-vale y p3-pg18-nota-adicional apuntan mediante duplicateOf a p4-pg05-form-vale y p4-pg05-nota-adicional)."
@@ -367,7 +503,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 5,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 18 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 18
+              }
             ],
             "classification": "DOC"
           },
@@ -375,14 +514,24 @@
             {
               "id": "hl-p4-s05-empresa",
               "kind": "box",
-              "rect": { "x": 7, "y": 13, "w": 86, "h": 9 },
+              "rect": {
+                "x": 7,
+                "y": 13,
+                "w": 86,
+                "h": 9
+              },
               "label": "Empresa",
               "color": "blue"
             },
             {
               "id": "hl-p4-s05-guardar",
               "kind": "box",
-              "rect": { "x": 6, "y": 89, "w": 89, "h": 8 },
+              "rect": {
+                "x": 6,
+                "y": 89,
+                "w": 89,
+                "h": 8
+              },
               "label": "Guardar preliminar",
               "color": "red"
             }
@@ -401,7 +550,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 5,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 18 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 18
+              }
             ],
             "classification": "DOC"
           },
@@ -421,12 +573,20 @@
       "tips": [
         "Si falta corregir algo, toca Editar Vale."
       ],
-      "businessRuleIds": ["RN-17", "RN-58", "RN-59", "RN-60"],
+      "businessRuleIds": [
+        "RN-17",
+        "RN-58",
+        "RN-59",
+        "RN-60"
+      ],
       "source": {
         "document": "PARTE_4_ok.pdf",
         "page": 6,
         "duplicateSources": [
-          { "document": "PARTE_3_ok.pdf", "page": 19 }
+          {
+            "document": "PARTE_3_ok.pdf",
+            "page": 19
+          }
         ],
         "classification": "DOC",
         "evidenceNote": "P4·6 ≡ P3·19 (p3-pg19-resumen-vale tiene duplicateOf: p4-pg06-resumen-vale). Cierre presenta ejemplo visual de 5 estrellas; pantalla de retorno posterior registrada en PEN (RV-01)."
@@ -444,7 +604,10 @@
             "document": "PARTE_4_ok.pdf",
             "page": 6,
             "duplicateSources": [
-              { "document": "PARTE_3_ok.pdf", "page": 19 }
+              {
+                "document": "PARTE_3_ok.pdf",
+                "page": 19
+              }
             ],
             "classification": "DOC"
           },
@@ -452,14 +615,24 @@
             {
               "id": "hl-p4-s06-estrellas",
               "kind": "box",
-              "rect": { "x": 22, "y": 19, "w": 55, "h": 7 },
+              "rect": {
+                "x": 22,
+                "y": 19,
+                "w": 55,
+                "h": 7
+              },
               "label": "Calificación (ej. 5★)",
               "color": "amber"
             },
             {
               "id": "hl-p4-s06-completar",
               "kind": "pulse",
-              "rect": { "x": 7, "y": 88, "w": 85, "h": 8 },
+              "rect": {
+                "x": 7,
+                "y": 88,
+                "w": 85,
+                "h": 8
+              },
               "label": "COMPLETAR SERVICIO",
               "color": "red"
             }
@@ -467,7 +640,12 @@
           "hotspots": [
             {
               "id": "hs-p4-s06-completar",
-              "rect": { "x": 7, "y": 88, "w": 85, "h": 8 },
+              "rect": {
+                "x": 7,
+                "y": 88,
+                "w": 85,
+                "h": 8
+              },
               "ariaLabel": "Tocar botón rojo COMPLETAR SERVICIO",
               "correct": true
             }

@@ -46,9 +46,36 @@ export class HomeComponent {
     this.modules().filter((item) => item.status === 'published')
   );
 
-  readonly primaryActionLabel = computed(() =>
-    this.overallPercent() > 0 ? 'Continuar capacitación' : 'Empezar capacitación'
-  );
+  readonly primaryActionLabel = computed(() => {
+    const percent = this.overallPercent();
+    if (percent === 100) {
+      return 'Repasar capacitación';
+    }
+    return percent > 0 ? 'Continuar capacitación' : 'Empezar capacitación';
+  });
+
+  readonly primaryActionRoute = computed<readonly (string | number)[]>(() => {
+    const published = this.publishedModules();
+    if (published.length === 0) {
+      return ['/capacitacion', 'parte1', 'paso', 1];
+    }
+
+    const inProgress = published.find(
+      (entry) => this.progressService.getModuleProgress(entry.id).status === 'in-progress'
+    );
+    if (inProgress) {
+      return ['/capacitacion', inProgress.id, 'paso', this.resumeStep(inProgress)];
+    }
+
+    const nextPending = published.find(
+      (entry) => this.progressService.getModuleProgress(entry.id).status !== 'completed'
+    );
+    if (nextPending) {
+      return ['/capacitacion', nextPending.id, 'paso', 1];
+    }
+
+    return ['/capacitacion', published[0].id, 'paso', 1];
+  });
 
   modulePercent(entry: ModuleIndexEntry): number {
     return this.progressService.getModuleCompletionPercent(entry.id, entry.totalSteps);

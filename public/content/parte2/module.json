@@ -183,10 +183,41 @@
       },
       "captures": [
         {
+          "imageId": "p2-pg05-oferta-card",
+          "src": "/content/parte2/img/p2-pg05-oferta-card.webp",
+          "alt": "Tarjeta de pedido resaltando 1: 75 mtrs. hasta el pasajero y 2: 7.3 Kms. hasta el destino",
+          "caption": "1. Vista móvil: las dos distancias en el pedido",
+          "width": 281,
+          "height": 540,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 5,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s03-d1",
+              "kind": "box",
+              "rect": { "x": 71, "y": 20.5, "w": 25, "h": 5.5 },
+              "badgeNumber": 1,
+              "color": "red"
+            },
+            {
+              "id": "hl-p2-s03-d2",
+              "kind": "box",
+              "rect": { "x": 71, "y": 30.2, "w": 25, "h": 5.5 },
+              "badgeNumber": 2,
+              "color": "blue"
+            }
+          ],
+          "hotspots": []
+        },
+        {
           "imageId": "p2-pg04-distancias",
           "src": "/content/parte2/img/p2-pg04-distancias.webp",
           "alt": "Lámina explicativa PUNTO IMPORTANTE detallando distancia al cliente y distancia al destino",
-          "caption": "Regla de las dos distancias en cada oferta",
+          "caption": "2. Esquema completo del manual",
           "width": 1451,
           "height": 746,
           "annotationsBaked": true,
@@ -201,22 +232,7 @@
             ],
             "classification": "DOC"
           },
-          "highlights": [
-            {
-              "id": "hl-p2-s03-d1",
-              "kind": "badge-only",
-              "rect": { "x": 36, "y": 35, "w": 7, "h": 5 },
-              "badgeNumber": 1,
-              "color": "red"
-            },
-            {
-              "id": "hl-p2-s03-d2",
-              "kind": "badge-only",
-              "rect": { "x": 36, "y": 53, "w": 7, "h": 5 },
-              "badgeNumber": 2,
-              "color": "blue"
-            }
-          ],
+          "highlights": [],
           "hotspots": []
         }
       ]
